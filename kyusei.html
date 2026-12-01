@@ -44,7 +44,7 @@
 
   <form class="date-form" id="kyusei-form" novalidate>
     <label for="birthdate">生年月日</label>
-    <input type="date" id="birthdate" name="birthdate" autocomplete="bday">
+    <input type="date" id="birthdate" autocomplete="bday">
     <p class="form-hint">入力した生年月日は、この画面の中で計算に使うだけです。保存や送信はしません。</p>
     <p class="error" id="kyusei-error" role="alert" hidden></p>
     <div class="btn-row">
@@ -66,6 +66,10 @@
         <h3>性格の傾向</h3>
         <p id="kyusei-text"></p>
       </div>
+      <div class="result-block hint">
+        <h3>ひとことヒント</h3>
+        <p id="kyusei-hint"></p>
+      </div>
 
       <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
       <p class="result-note">この診断はAIを使って作成しています。</p>
@@ -83,7 +87,7 @@
 
   <h2 class="section-title">本命星の出し方</h2>
   <div class="notice">
-    生まれた年（西暦）の各桁を1桁になるまで足し、11からその数を引きます。10以上になったときは、さらに9を引きます（例：2024年生まれ → 2+0+2+4 = 8 → 11−8 = 3 → 三碧木星）。<strong>九星気学では立春で年を区切るため、このサイトでは2月4日より前（1月1日〜2月3日）に生まれた方は、前の年として計算します。</strong>実際の立春の日は年によって2月3日〜5日でずれますが、ここでは毎年2月4日に固定しています。このページでは本命星の性格の傾向だけを読み、方位や時期の良し悪しは扱いません。
+    生まれた年（西暦）の各桁を1桁になるまで足し、11からその数を引きます。10以上になったときは、さらに9を引きます（例：2024年生まれ → 2+0+2+4 = 8 → 11−8 = 3 → 三碧木星）。<strong>九星気学では一般に立春で年を区切るとされるため、このサイトでは2月4日より前（1月1日〜2月3日）に生まれた方は、前の年として計算します。</strong>実際の立春の日は年によって2月3日〜5日でずれますが、ここでは毎年2月4日に固定しています。このページでは本命星の性格の傾向だけを読み、方位や時期の良し悪しは扱いません。
   </div>
   <div class="shelf" id="kyusei-list"></div>
 

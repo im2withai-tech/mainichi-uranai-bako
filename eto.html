@@ -44,7 +44,7 @@
 
   <form class="date-form" id="eto-form" novalidate>
     <label for="birthdate">生年月日</label>
-    <input type="date" id="birthdate" name="birthdate" autocomplete="bday">
+    <input type="date" id="birthdate" autocomplete="bday">
     <p class="form-hint">入力した生年月日は、この画面の中で計算に使うだけです。保存や送信はしません。</p>
     <p class="error" id="eto-error" role="alert" hidden></p>
     <div class="btn-row">
@@ -69,6 +69,7 @@
         <h3><span id="eto-current-year"></span>年のテーマ</h3>
         <p id="eto-year-theme"></p>
       </div>
+      <p class="result-note" id="eto-theme-note"></p>
 
       <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
       <p class="result-note">この診断はAIを使って作成しています。</p>
@@ -86,7 +87,7 @@
 
   <h2 class="section-title">干支の出し方</h2>
   <div class="notice">
-    このサイトでは、生まれた年を<strong>暦年（1月1日〜12月31日）</strong>で区切って干支を出しています。たとえば1月1日〜2月3日に生まれた方も、その年の干支になります（立春や旧暦のお正月で区切る考え方もありますが、ここでは使っていません）。今年のテーマは、今年と干支の組み合わせで決まる文で、同じ年・同じ干支なら誰が見ても同じ文になります。
+    このサイトでは、生まれた年を<strong>暦年（1月1日〜12月31日）</strong>で区切って干支を出しています。たとえば1月1日〜2月3日に生まれた方も、その年の干支になります（立春や旧暦のお正月で区切る考え方もありますが、ここでは使っていません）。九星気学のページでは、立春（2月4日）で年を区切っています。今年のテーマは、今年と干支の組み合わせで決まる文で、同じ年・同じ干支なら誰が見ても同じ文になります。
   </div>
   <div class="shelf" id="eto-list"></div>
 

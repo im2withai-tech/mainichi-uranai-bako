@@ -29,8 +29,8 @@
   </nav>
 
   <header class="site-header">
-    <h1 class="site-name">名前の<span class="accent">画数占い</span></h1>
-    <p class="site-tagline">ひらがな・カタカナの画数から出す数で見る、名前のテーマ</p>
+    <h1 class="site-name">かな名前の<span class="accent">画数占い</span></h1>
+    <p class="site-tagline">ひらがな・カタカナで見る、名前のテーマ</p>
   </header>
 
   <div class="notice">
@@ -44,7 +44,7 @@
 
   <form class="date-form" id="kakusu-form" novalidate>
     <label for="kakusu-name">お名前（ひらがな・カタカナ）</label>
-    <input type="text" id="kakusu-name" name="kakusu-name" autocomplete="off" maxlength="40" placeholder="例：たなか はなこ">
+    <input type="text" id="kakusu-name" autocomplete="off" maxlength="30" placeholder="例：たなか はなこ">
     <p class="form-hint">漢字の画数データは持っていないため、ひらがな・カタカナだけで計算します。入力したお名前は、この画面の中で計算に使うだけです。保存や送信はしません。</p>
     <p class="error" id="kakusu-error" role="alert" hidden></p>
     <div class="btn-row">
@@ -88,7 +88,7 @@
 
   <h2 class="section-title">画数の数え方</h2>
   <div class="notice">
-    ひらがな・カタカナ1文字ずつの画数を、学校の書写で習う書き順をもとにした一般的な画数で数えて合計します（例：「あい」= あ3 + い2 = 5）。濁点（゛）は2画、半濁点（゜）は1画として、もとの文字に足します（例：が = 3 + 2 = 5、ぱ = 3 + 1 = 4）。小さく書く文字（ゃ・ゅ・ょ・っ など）は、ふつうの大きさの文字と同じ画数で数えます。のばす記号「ー」は1画、空白は数えません。合計は、誕生数と同じように1桁になるまで各桁を足し、途中で11または22になったらその数で読みます。漢字・英数字・記号は計算できません。画数の数え方には流派によって違いがあり、このページの数え方はそのひとつです。
+    ひらがな・カタカナ1文字ずつの画数を、このサイトで決めた数え方（書き順にもとづく、よく使われる数え方のひとつ）で数えて合計します（例：「あい」= あ3 + い2 = 5）。濁点（゛）は2画、半濁点（゜）は1画として、もとの文字に足します（例：が = 3 + 2 = 5、ぱ = 3 + 1 = 4）。小さく書く文字（ゃ・ゅ・ょ・っ など）は、ふつうの大きさの文字と同じ画数で数えます。のばす記号「ー」は1画、空白は数えません。合計は、誕生数と同じように1桁になるまで各桁を足し、途中で11または22になったらその数で読みます。漢字・英数字・記号は計算できません。画数の数え方には流派によって違いがあり、このページの数え方はそのひとつです。
   </div>
   <p class="calc-steps" id="kakusu-table"></p>
 

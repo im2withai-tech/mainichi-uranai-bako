@@ -61,6 +61,7 @@
     document.getElementById('eto-text').textContent = r.eto.text;
     document.getElementById('eto-current-year').textContent = String(r.currentYear);
     document.getElementById('eto-year-theme').textContent = r.yearTheme;
+    document.getElementById('eto-theme-note').textContent = eto.THEME_NOTE;
 
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });

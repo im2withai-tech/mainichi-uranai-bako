@@ -65,6 +65,7 @@
       : '';
     shiftEl.hidden = !r.shifted;
     document.getElementById('kyusei-text').textContent = r.info.text;
+    document.getElementById('kyusei-hint').textContent = r.info.hint;
 
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
