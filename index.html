@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>まいにち占い箱｜暮らしの道具で見る、あなたの傾向</title>
+<meta name="description" content="質問に答えると、暮らしの道具にたとえた8つのタイプから、あなたの傾向が出てくる娯楽診断サイトです。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="まいにち占い箱｜暮らしの道具で見る、あなたの傾向">
+<meta property="og:description" content="14の質問で見る、暮らしの道具箱8タイプ診断。娯楽として楽しむ読み物です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/">
+<meta property="og:image" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header is-top">
+    <div class="site-mark" aria-hidden="true">
+      <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M3 12.5h18M12 11v3"/>
+      </svg>
+    </div>
+    <h1 class="site-name">まいにち<span class="accent">占い箱</span></h1>
+    <p class="site-tagline">暮らしの道具にたとえて見る、あなたの傾向</p>
+  </header>
+
+  <div class="notice">
+    <strong>このサイトの診断について</strong><br>
+    この診断は、自己理解のヒントとして楽しむための娯楽コンテンツです。科学的な診断や性格検査ではなく、結果があなたの性格を断定するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+  </div>
+
+  <h2 class="section-title">診断ライン</h2>
+  <div class="line-list">
+    <a class="line-card" href="shindan.html">
+      <p class="line-name">性格タイプ診断<span class="badge ready">診断できます</span></p>
+      <p class="line-desc">14の質問に答えると、「暮らしの道具箱」の8タイプの中から、あなたに出やすい傾向（メイン＋サブ）を表示します。</p>
+    </a>
+    <div class="line-card disabled">
+      <p class="line-name">仕事タイプ診断<span class="badge soon">準備中</span></p>
+      <p class="line-desc">働き方や強みの傾向を見る診断です。現在準備中です。</p>
+    </div>
+    <a class="line-card" href="seitan.html">
+      <p class="line-name">誕生日運勢<span class="badge ready">誕生数が見られます</span></p>
+      <p class="line-desc">生年月日から「誕生数」を出して、その数のテーマを読みます。月ごと・年ごとの運勢は現在準備中です。</p>
+    </a>
+    <div class="line-card disabled">
+      <p class="line-name">名前の画数占い<span class="badge soon">準備中</span></p>
+      <p class="line-desc">名前の画数から見るテーマ読みです。現在準備中です。</p>
+    </div>
+  </div>
+
+  <section class="daily-card" id="daily" aria-labelledby="daily-title" hidden>
+    <div class="daily-head">
+      <h2 class="daily-title" id="daily-title">今日のひとこと</h2>
+      <p class="daily-date" id="daily-date"></p>
+    </div>
+    <p class="daily-item" id="daily-item"></p>
+    <p class="daily-text" id="daily-text"></p>
+    <p class="daily-note" id="daily-note"></p>
+  </section>
+
+  <h2 class="section-title">性格タイプ診断の8タイプ</h2>
+  <div class="shelf" id="type-shelf"></div>
+
+  <footer class="site-footer">
+    <p>まいにち占い箱｜娯楽として楽しむ読み物です。個別の鑑定・相談は受け付けていません。</p>
+    <p class="ai-note">このサイトはAIを使って作成・運営しています。</p>
+  </footer>
+
+</div>
+<script src="data.js"></script>
+<script src="daily.js"></script>
+<script src="shelf.js"></script>
+<script src="top.js"></script>
+</body>
+</html>

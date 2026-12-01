@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>性格タイプ診断｜まいにち占い箱</title>
+<meta name="description" content="14の質問に答えると、暮らしの道具にたとえた8タイプから、あなたの傾向（メイン＋サブ）を表示する娯楽診断です。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="性格タイプ診断｜まいにち占い箱">
+<meta property="og:description" content="14の質問に答えると、暮らしの道具にたとえた8タイプから、あなたの傾向（メイン＋サブ）を表示する娯楽診断です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/shindan.html">
+<meta property="og:image" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="brand-bar" aria-label="サイト">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M3 12.5h18M12 11v3"/>
+      </svg>
+      まいにち占い箱
+    </a>
+  </nav>
+
+  <header class="site-header">
+    <h1 class="site-name">性格タイプ<span class="accent">診断</span></h1>
+    <p class="site-tagline">14の質問で見る、「暮らしの道具箱」のあなたのタイプ</p>
+  </header>
+
+  <div class="notice">
+    <strong>診断の前に</strong><br>
+    この診断は、自己理解のヒントとして楽しむための娯楽コンテンツです。科学的な診断や性格検査ではなく、結果があなたの性格を断定するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+  </div>
+
+  <noscript>
+    <div class="notice">この診断はブラウザの JavaScript を使って動きます。JavaScript を有効にしてご利用ください。</div>
+  </noscript>
+
+  <div class="progress-wrap">
+    <p class="progress" id="progress-count" aria-live="polite">0 / 14 問 回答済み</p>
+    <div class="progress-bar" aria-hidden="true"><span id="progress-bar"></span></div>
+  </div>
+
+  <form id="quiz-form" novalidate></form>
+
+  <p class="error" id="quiz-error" role="alert" hidden></p>
+
+  <div class="btn-row">
+    <button type="button" class="btn" id="submit-btn">結果を見る</button>
+  </div>
+
+  <section id="result" aria-labelledby="result-main-name" hidden>
+    <div class="result-card" id="result-main-card">
+      <div class="result-hero">
+        <p class="result-label"><span class="emblem" id="result-main-emblem" aria-hidden="true"></span>あなたのメインタイプは</p>
+        <p class="result-name" id="result-main-name"></p>
+        <p class="result-tagline" id="result-main-tagline"></p>
+      </div>
+
+      <div class="result-block">
+        <h3>得意なこと</h3>
+        <p id="result-strengths"></p>
+      </div>
+      <div class="result-block">
+        <h3>つまずきやすい場面</h3>
+        <p id="result-pitfalls"></p>
+      </div>
+      <div class="result-block hint">
+        <h3>ひとことヒント</h3>
+        <p id="result-hint"></p>
+      </div>
+
+      <p class="close-note" id="result-close" hidden>
+        ※サブタイプとは僅差でした。場面によっては、サブタイプの顔が前に出ることもあるかもしれません。
+      </p>
+
+      <p class="result-note">※これは自己理解のヒントとして楽しむ読み物です。</p>
+      <p class="result-note">この診断はAIを使って作成しています。</p>
+
+      <div class="share-row">
+        <button type="button" class="btn secondary small" id="copy-btn">結果をコピー</button>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        <textarea class="copy-fallback" id="copy-fallback" readonly hidden aria-label="コピー用の結果テキスト"></textarea>
+      </div>
+    </div>
+
+    <div class="sub-card" id="result-sub-card">
+      <div class="sub-body">
+        <p class="result-label"><span class="emblem" id="result-sub-emblem" aria-hidden="true"></span>もう一つの顔（サブタイプ）</p>
+        <p class="result-name" id="result-sub-name"></p>
+        <p id="result-sub-comment"></p>
+      </div>
+    </div>
+
+    <div class="notice">
+      この診断は、自己理解のヒントとして楽しむための娯楽コンテンツです。科学的な診断や性格検査ではなく、結果があなたの性格を断定するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="retry-btn">もう一度診断する</button>
+    </div>
+  </section>
+
+  <h2 class="section-title">8タイプ一覧</h2>
+  <div class="shelf" id="type-shelf"></div>
+
+  <footer class="site-footer">
+    <p><a href="index.html">トップへ戻る</a>｜まいにち占い箱</p>
+    <p>娯楽として楽しむ読み物です。個別の鑑定・相談は受け付けていません。</p>
+    <p class="ai-note">このサイトはAIを使って作成・運営しています。</p>
+  </footer>
+
+</div>
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="shelf.js"></script>
+<script src="share.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,855 @@
+/* まいにち占い箱 共通スタイル
+ *  - 無彩色寄りの地＋墨色の文字。黄色は進捗バー・選択中の印・見出しの小マーカーと、主要ボタン（.btn）の面に使う。
+ *  - 区切りは影ではなく 1px 罫線と余白。角丸は最大 8px。余白は 8px の倍数。
+ *  - スマホ表示を基準に組み、幅が広い画面では余白を足す。
+ *  - タイプ別の色は data-type 属性で切り替える。
+ */
+:root {
+  /* 地と文字 */
+  --bg: #fbfaf7;          /* 生成り */
+  --surface: #ffffff;
+  --text: #24211d;        /* 墨 */
+  --text-sub: #4a453e;
+  --muted: #6b655c;       /* 補足・ラベル（白・地の上でコントラスト比 4.5 以上） */
+  --line: #e6e2da;        /* 罫線 */
+  --line-strong: #cfc9bd;
+  --control: #8a8378;     /* ラジオの枠など（地の上で 3:1 以上） */
+
+  /* アクセント（点でだけ使う） */
+  --accent: #e8a812;
+  --accent-ink: #7d5800;  /* 文字として使う濃い金色 */
+  --accent-wash: #fdf8ea; /* 選択中の行のごく淡い背景 */
+
+  /* 状態 */
+  --danger: #b3261e;
+  --danger-wash: #fdf4f3;
+  --ok: #2f7d4a;
+
+  --radius: 8px;
+  --radius-sm: 4px;
+  --tap: 48px;
+
+  /* 余白（8px グリッド） */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 48px;
+  --s6: 64px;
+
+  /* タイプ指定が無いとき（誕生数ページなど）の既定 */
+  --type-color: var(--accent-ink);
+}
+
+/* タイプ別の色：彩度を落とした8色。使う場所は色点・小さな印だけ。
+ * 文字色に使っても白・地（--bg）の上でコントラスト比 4.5 以上になる濃さにしている。 */
+[data-type="donabe"]   { --type-color: #96563a; }
+[data-type="tane"]     { --type-color: #4e6a3c; }
+[data-type="hasami"]   { --type-color: #4f6178; }
+[data-type="itomaki"]  { --type-color: #8f5367; }
+[data-type="tokei"]    { --type-color: #3e6a67; }
+[data-type="kagi"]     { --type-color: #615a86; }
+[data-type="dogubako"] { --type-color: #7a5f2c; }
+[data-type="kasa"]     { --type-color: #436385; }
+
+* { box-sizing: border-box; }
+
+/* hidden 属性は display を指定したクラスより優先する */
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic,
+    "Noto Sans JP", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  font-feature-settings: "palt" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+p { margin: 0; }
+
+a {
+  color: var(--accent-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px var(--s6);
+}
+
+/* ラベル（小見出し）：声量の一番小さい段 */
+.label,
+.result-label,
+.result-block h3,
+.daily-title,
+.date-form label,
+.question .q-num {
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ---------- ブランドバー（サブページ上部） ---------- */
+.brand-bar {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 var(--s5);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: var(--tap);
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+}
+
+@media (hover: hover) {
+  .brand:hover { color: var(--accent-ink); }
+}
+
+/* 道具箱アイコン：小さな単色の線画（インライン SVG。色は文字色に合わせる） */
+.logo-icon {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- ヘッダー ---------- */
+header.site-header {
+  padding: 0 0 var(--s4);
+}
+
+/* トップは最上部にブランドを置くので余白を足す */
+header.site-header.is-top {
+  padding-top: var(--s5);
+}
+
+.site-mark {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  margin: 0 0 var(--s2);
+  color: var(--text);
+}
+
+.site-name {
+  margin: 0;
+  font-size: 1.75rem;  /* 28px */
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+
+.site-name .accent { color: inherit; }
+
+.site-tagline {
+  margin: var(--s1) 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* ---------- 注意書き（娯楽明記）：囲わず、罫線で上下を区切る ---------- */
+.notice {
+  margin: 0 0 var(--s5);
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8125rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.notice strong {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--text-sub);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+}
+
+/* <br> は見出しを block にしたので不要 */
+.notice strong + br { display: none; }
+
+noscript .notice {
+  border-top: 2px solid var(--danger);
+  color: var(--danger);
+}
+
+/* ---------- セクション見出し ---------- */
+h2.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: var(--s5) 0 var(--s2);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+
+/* 見出しの小マーカー（黄色の点） */
+h2.section-title::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+/* ---------- 今日のひとこと（囲う意味がある唯一のカード） ---------- */
+.daily-card {
+  margin: 0 0 var(--s5);
+  padding: var(--s3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* トップで診断ラインの直後に置いたとき（2026-12-01 並び替え）。セクション間 48px を保つ */
+.line-list + .daily-card { margin-top: var(--s5); }
+
+.daily-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s1);
+  flex-wrap: wrap;
+  margin: 0 0 var(--s2);
+}
+
+.daily-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  margin: 0;
+}
+
+.daily-title::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.daily-date {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.daily-item {
+  margin: 0 0 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.daily-text {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.daily-note {
+  margin: var(--s2) 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ---------- 診断ライン一覧：罫線で区切る行 ---------- */
+.line-list {
+  border-top: 1px solid var(--line);
+}
+
+.line-card {
+  display: block;
+  position: relative;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.line-card { padding-right: 40px; }
+
+/* 右端の矢印（細い線） */
+a.line-card::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid var(--muted);
+  border-right: 1.5px solid var(--muted);
+  transform: translateY(-50%) rotate(45deg);
+  transition: right 0.15s ease, border-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  a.line-card:hover .line-name { color: var(--accent-ink); }
+  a.line-card:hover::after { right: 4px; border-color: var(--accent-ink); }
+}
+
+.line-card .line-name {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.line-card .line-desc {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+/* 状態の小さな印（塗りの帯にしない） */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--control);
+}
+
+.badge.ready { color: var(--accent-ink); }
+.badge.ready::before { background: var(--accent); border-color: var(--accent); }
+
+.line-card.disabled .line-name { color: var(--muted); font-weight: 700; }
+
+/* ---------- 診断フォーム ---------- */
+/* 進捗：上部に固定。細い線のバーだけで、影はつけない */
+.progress-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 0 var(--s4);
+  padding: 12px 0 0;
+  background: var(--bg);
+}
+
+.progress {
+  margin: 0 0 var(--s1);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-align: right;
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+/* 質問：枠で囲まず、余白で1問ずつ区切る */
+.question {
+  margin: 0 0 var(--s5);
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  border-radius: var(--radius);
+}
+
+.question legend {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 var(--s2);
+  font-size: 1.25rem;  /* 20px：画面の主役 */
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+
+.question .q-num {
+  display: block;
+  margin: 0 0 4px;
+}
+
+/* 未回答：赤枠（レイアウトを動かさないよう outline で描く）＋番号の横に「未回答」 */
+.question.missing {
+  outline: 1px solid var(--danger);
+  outline-offset: 12px;
+}
+
+.question.missing .q-num { color: var(--danger); }
+.question.missing .q-num::after { content: "　未回答"; }
+
+/* 選択肢：罫線で区切った行。行全体がタップ領域 */
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 56px;
+  padding: 14px 12px 14px 16px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  line-height: 1.7;
+  transition: background-color 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choice:last-child { border-bottom: 1px solid var(--line); }
+
+/* 左端の選択中マーカー（ふだんは見えない） */
+.choice::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.choice input {
+  flex: none;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--control);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.choice input:checked {
+  border-color: var(--text);
+  background: radial-gradient(circle, var(--text) 0 4.5px, var(--surface) 5px);
+}
+
+@media (hover: hover) {
+  .choice:hover { background: var(--surface); }
+  .choice:hover input { border-color: var(--text-sub); }
+}
+
+/* :has() 非対応ブラウザでも効くよう、JS が付ける .is-checked と規則を分けている */
+.choice.is-checked { background: var(--accent-wash); font-weight: 700; }
+.choice.is-checked::before { background: var(--accent); }
+.choice:has(input:checked) { background: var(--accent-wash); font-weight: 700; }
+.choice:has(input:checked)::before { background: var(--accent); }
+
+/* キーボード操作のときのフォーカス枠。
+ * 既定はラジオ自体に出し、:has() が使えるブラウザでは行全体に出す */
+.choice input:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+@supports selector(:has(*)) {
+  .choice input:focus-visible { outline: none; }
+  .choice:has(input:focus-visible) {
+    outline: 2px solid var(--text);
+    outline-offset: -2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+.error {
+  margin: var(--s2) 0;
+  padding: 12px var(--s2);
+  background: var(--danger-wash);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  color: var(--danger);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+/* ---------- ボタン ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  min-height: 52px;
+  min-width: 220px;
+  padding: 12px 32px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);   /* 主要CTAだけの例外（冒頭の方針コメント参照） */
+  color: var(--text);          /* 墨 on #e8a812 = 7.66:1 */
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .btn:hover { background: #d99d06; border-color: #d99d06; }  /* 墨 on #d99d06 = 6.70:1 */
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn:disabled { opacity: 0.6; cursor: default; }
+
+.btn.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+@media (hover: hover) {
+  .btn.secondary:hover { background: var(--surface); border-color: var(--text); }
+}
+
+.btn.small {
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 8px 24px;
+  font-size: 0.875rem;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: var(--s4) 0;
+}
+
+/* ---------- 結果 ---------- */
+#result { scroll-margin-top: 80px; } /* 固定表示の進捗バーに結果の上端が隠れないように */
+#seitan-result { scroll-margin-top: 16px; }
+
+/* 結果は「カード」にせず、墨色の太めの罫線で始まる1つの章として組む */
+.result-card {
+  margin-top: var(--s5);
+  padding: var(--s4) 0 0;
+  border-top: 2px solid var(--text);
+}
+
+.result-hero {
+  padding: 0 0 var(--s4);
+  margin: 0 0 var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+
+.result-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--s1);
+}
+
+/* タイプの色点。短い名前（data.js の short）は DOM に残し、見た目は点だけにする（aria-hidden） */
+.emblem {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--type-color);
+  overflow: hidden;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+}
+
+.result-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+/* メインタイプ名：画面の主役（34〜38px） */
+.result-hero .result-name {
+  font-size: clamp(2rem, 9vw, 2.375rem);
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-wrap: balance;
+}
+
+.result-tagline {
+  margin: 12px 0 0;
+  color: var(--text-sub);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.result-block { margin: 0 0 var(--s4); }
+
+.result-block h3 { margin: 0 0 var(--s1); }
+
+.result-block p { margin: 0; }
+
+/* ひとことヒント：枠で囲まず、左罫線＋インデントの引用形式 */
+.result-block.hint {
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid var(--text);
+}
+
+.result-block.hint p {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.85;
+}
+
+.close-note {
+  margin: 0 0 var(--s3);
+  font-size: 0.875rem;
+  color: var(--text-sub);
+}
+
+.result-note {
+  margin: 4px 0 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.close-note + .result-note,
+.result-block + .result-note { margin-top: var(--s3); }
+
+.share-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s1);
+  margin-top: var(--s3);
+}
+
+.copy-status {
+  min-height: 1.6em;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.copy-status.ok { color: var(--ok); font-weight: 700; }
+.copy-status.ng { color: var(--danger); }
+
+.copy-fallback {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+/* サブタイプ：罫線で区切った続きの段 */
+.sub-card {
+  margin: var(--s4) 0 var(--s5);
+  padding: var(--s3) 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.sub-card .result-name { margin: 0 0 var(--s1); font-size: 1.375rem; }
+.sub-card p { margin: 0; }
+.sub-body { min-width: 0; }
+
+/* ---------- タイプ一覧（道具の棚）：罫線リスト＋色点 ---------- */
+.shelf {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 600px) {
+  .shelf { grid-template-columns: repeat(2, 1fr); }
+}
+
+.shelf-card {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: var(--s2) 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* 色点を1行目の文字の高さに合わせる */
+.shelf-card .emblem { transform: translateY(-1px); }
+
+.shelf-body { min-width: 0; }
+.shelf-name { font-weight: 700; line-height: 1.6; }
+.shelf-tag { margin: 2px 0 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.7; }
+
+/* 診断の後：自分のメインタイプの行に小さな印 */
+.shelf-card.is-current { background: var(--accent-wash); }
+.shelf-card.is-current::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--s2);
+  bottom: var(--s2);
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.shelf-card.is-current .shelf-name::after {
+  content: "あなたのタイプ";
+  margin-left: var(--s1);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+}
+
+/* ---------- 誕生数（誕生日運勢） ---------- */
+.date-form { margin: 0 0 var(--s5); }
+
+.date-form label {
+  display: block;
+  margin: 0 0 var(--s1);
+}
+
+.date-form input[type="date"] {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px var(--s2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.125rem;
+}
+
+.date-form input[type="date"]:focus { border-color: var(--text); outline: none; }
+.date-form input[type="date"]:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.date-form .btn-row { justify-content: flex-start; margin-bottom: 0; }
+
+.form-hint { margin: var(--s1) 0 0; font-size: 0.8125rem; color: var(--muted); line-height: 1.7; }
+
+.calc-steps {
+  margin: var(--s1) 0 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.result-name + .calc-steps { margin-top: var(--s2); }
+
+/* 誕生数：円で囲まず、数字そのものを大きく置く */
+.number-emblem {
+  display: block;
+  margin: 0 0 var(--s1);
+  color: var(--text);
+  font: 700 4.5rem/1 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.02em;
+}
+
+/* 誕生数：主役は数字。タイトルは一段下げる（性格タイプ診断のタイプ名には効かない） */
+.result-hero .number-emblem ~ .result-name {
+  font-size: 1.375rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+/* 11・22：数字の下に黄色の短い線（点の使い方の範囲） */
+.number-emblem.master::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin-top: 12px;
+  background: var(--accent);
+}
+
+/* ---------- フッター ---------- */
+footer.site-footer {
+  margin-top: var(--s6);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.8;
+}
+
+footer.site-footer p { margin: 4px 0; }
+
+footer.site-footer a {
+  display: inline-block;
+  min-height: var(--tap);
+  line-height: var(--tap);
+  padding: 0 4px 0 0;
+  color: var(--text-sub);
+}
+
+footer.site-footer .ai-note { font-size: 0.8125rem; }
+
+/* ---------- 幅が広い画面 ---------- */
+@media (min-width: 720px) {
+  .wrap { padding: 0 24px 80px; }
+  header.site-header.is-top { padding-top: var(--s6); }
+  .daily-card { padding: var(--s4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

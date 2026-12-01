@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>誕生日運勢（誕生数）｜まいにち占い箱</title>
+<meta name="description" content="生年月日の数字を足して出す「誕生数」から、その数のテーマを読む娯楽コンテンツです。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="誕生日運勢（誕生数）｜まいにち占い箱">
+<meta property="og:description" content="生年月日の数字を足して出す「誕生数」から、その数のテーマを読む娯楽コンテンツです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/seitan.html">
+<meta property="og:image" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="brand-bar" aria-label="サイト">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M3 12.5h18M12 11v3"/>
+      </svg>
+      まいにち占い箱
+    </a>
+  </nav>
+
+  <header class="site-header">
+    <h1 class="site-name">誕生日<span class="accent">運勢</span></h1>
+    <p class="site-tagline">生年月日から出す「誕生数」で見る、あなたのテーマ</p>
+  </header>
+
+  <div class="notice">
+    <strong>はじめる前に</strong><br>
+    この誕生日運勢は、楽しむための娯楽コンテンツです。生年月日の数字から読むテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+  </div>
+
+  <noscript>
+    <div class="notice">このページはブラウザの JavaScript を使って動きます。JavaScript を有効にしてご利用ください。</div>
+  </noscript>
+
+  <form class="date-form" id="seitan-form" novalidate>
+    <label for="birthdate">生年月日</label>
+    <input type="date" id="birthdate" name="birthdate" autocomplete="bday">
+    <p class="form-hint">入力した生年月日は、この画面の中で計算に使うだけです。保存や送信はしません。</p>
+    <p class="error" id="seitan-error" role="alert" hidden></p>
+    <div class="btn-row">
+      <button type="submit" class="btn" id="seitan-btn">誕生数を見る</button>
+    </div>
+  </form>
+
+  <section id="seitan-result" aria-labelledby="seitan-title" hidden>
+    <div class="result-card">
+      <div class="result-hero">
+        <p class="result-label">あなたの誕生数は</p>
+        <span class="number-emblem" id="seitan-number"></span>
+        <p class="result-name" id="seitan-title"></p>
+        <p class="calc-steps" id="seitan-steps"></p>
+        <p class="calc-steps" id="seitan-master" hidden>途中で11または22になったので、このサイトではそれ以上足さずにその数で読んでいます。</p>
+      </div>
+
+      <div class="result-block">
+        <h3>この数のテーマ</h3>
+        <p id="seitan-text"></p>
+      </div>
+      <div class="result-block hint">
+        <h3>ひとことヒント</h3>
+        <p id="seitan-hint"></p>
+      </div>
+
+      <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
+      <p class="result-note">この診断はAIを使って作成しています。</p>
+    </div>
+
+    <div class="notice">
+      この誕生日運勢は、楽しむための娯楽コンテンツです。生年月日の数字から読むテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="seitan-retry">別の日付で見る</button>
+      <a class="btn secondary" href="shindan.html">性格タイプ診断へ</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">誕生数の出し方</h2>
+  <div class="notice">
+    生年月日の数字をすべて足し、1桁になるまで各桁を足し続けます（例：1990年1月1日 → 1+9+9+0+0+1+0+1 = 21 → 2+1 = 3）。途中で11または22になった場合は、それ以上足さずにその数で読みます。月ごと・年ごとの運勢は現在準備中です。
+  </div>
+
+  <footer class="site-footer">
+    <p><a href="index.html">トップへ戻る</a>｜まいにち占い箱</p>
+    <p>娯楽として楽しむ読み物です。個別の鑑定・相談は受け付けていません。</p>
+    <p class="ai-note">このサイトはAIを使って作成・運営しています。</p>
+  </footer>
+
+</div>
+<script src="daily.js"></script>
+<script src="seitan.js"></script>
+<script src="seitan-app.js"></script>
+</body>
+</html>
