@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>名前の画数占い｜まいにち占い箱</title>
+<meta name="description" content="ひらがな・カタカナで入力したお名前の画数から数を出して、そのテーマを読む娯楽コンテンツです。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="名前の画数占い｜まいにち占い箱">
+<meta property="og:description" content="ひらがな・カタカナで入力したお名前の画数から数を出して、そのテーマを読む娯楽コンテンツです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/kakusu.html">
+<meta property="og:image" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="brand-bar" aria-label="サイト">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M3 12.5h18M12 11v3"/>
+      </svg>
+      まいにち占い箱
+    </a>
+  </nav>
+
+  <header class="site-header">
+    <h1 class="site-name">名前の<span class="accent">画数占い</span></h1>
+    <p class="site-tagline">ひらがな・カタカナの画数から出す数で見る、名前のテーマ</p>
+  </header>
+
+  <div class="notice">
+    <strong>はじめる前に</strong><br>
+    この名前の画数占いは、楽しむための娯楽コンテンツです。かな文字の画数から読むテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+  </div>
+
+  <noscript>
+    <div class="notice">このページはブラウザの JavaScript を使って動きます。JavaScript を有効にしてご利用ください。</div>
+  </noscript>
+
+  <form class="date-form" id="kakusu-form" novalidate>
+    <label for="kakusu-name">お名前（ひらがな・カタカナ）</label>
+    <input type="text" id="kakusu-name" name="kakusu-name" autocomplete="off" maxlength="40" placeholder="例：たなか はなこ">
+    <p class="form-hint">漢字の画数データは持っていないため、ひらがな・カタカナだけで計算します。入力したお名前は、この画面の中で計算に使うだけです。保存や送信はしません。</p>
+    <p class="error" id="kakusu-error" role="alert" hidden></p>
+    <div class="btn-row">
+      <button type="submit" class="btn" id="kakusu-btn">画数を見る</button>
+    </div>
+  </form>
+
+  <section id="kakusu-result" aria-labelledby="kakusu-title" hidden>
+    <div class="result-card">
+      <div class="result-hero">
+        <p class="result-label">お名前の数は</p>
+        <span class="number-emblem" id="kakusu-number"></span>
+        <p class="result-name" id="kakusu-title"></p>
+        <p class="calc-steps" id="kakusu-chars"></p>
+        <p class="calc-steps" id="kakusu-steps"></p>
+        <p class="calc-steps" id="kakusu-master" hidden>途中で11または22になったので、このサイトではそれ以上足さずにその数で読んでいます。</p>
+      </div>
+
+      <div class="result-block">
+        <h3>この数のテーマ</h3>
+        <p id="kakusu-text"></p>
+      </div>
+      <div class="result-block hint">
+        <h3>ひとことヒント</h3>
+        <p id="kakusu-hint"></p>
+      </div>
+
+      <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
+      <p class="result-note">この診断はAIを使って作成しています。</p>
+    </div>
+
+    <div class="notice">
+      この名前の画数占いは、楽しむための娯楽コンテンツです。かな文字の画数から読むテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="kakusu-retry">別の名前で見る</button>
+      <a class="btn secondary" href="seitan.html">誕生日運勢へ</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">画数の数え方</h2>
+  <div class="notice">
+    ひらがな・カタカナ1文字ずつの画数を、学校の書写で習う書き順をもとにした一般的な画数で数えて合計します（例：「あい」= あ3 + い2 = 5）。濁点（゛）は2画、半濁点（゜）は1画として、もとの文字に足します（例：が = 3 + 2 = 5、ぱ = 3 + 1 = 4）。小さく書く文字（ゃ・ゅ・ょ・っ など）は、ふつうの大きさの文字と同じ画数で数えます。のばす記号「ー」は1画、空白は数えません。合計は、誕生数と同じように1桁になるまで各桁を足し、途中で11または22になったらその数で読みます。漢字・英数字・記号は計算できません。画数の数え方には流派によって違いがあり、このページの数え方はそのひとつです。
+  </div>
+  <p class="calc-steps" id="kakusu-table"></p>
+
+  <footer class="site-footer">
+    <p><a href="index.html">トップへ戻る</a>｜まいにち占い箱</p>
+    <p>娯楽として楽しむ読み物です。個別の鑑定・相談は受け付けていません。</p>
+    <p class="ai-note">このサイトはAIを使って作成・運営しています。</p>
+    <p><a href="privacy.html">プライバシーポリシー</a>｜<a href="about.html">運営者情報・お問い合わせ</a></p>
+  </footer>
+
+</div>
+<script src="kakusu.js"></script>
+<script src="kakusu-app.js"></script>
+</body>
+</html>

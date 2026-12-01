@@ -817,6 +817,40 @@ a.line-card::after {
   background: var(--accent);
 }
 
+/* ---------- 追加ライン（星座・干支・九星・カラー・相性・夢・今日の一枚・画数）：既存クラスの再利用＋最小限 ---------- */
+.date-form input[type="text"],
+.date-form input[type="search"] {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px var(--s2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.125rem;
+}
+
+.date-form input[type="text"]:focus,
+.date-form input[type="search"]:focus { border-color: var(--text); outline: none; }
+.date-form input[type="text"]:focus-visible,
+.date-form input[type="search"]:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* 相性診断：入力欄が2つ */
+.date-form .field + .field { margin-top: var(--s3); }
+
+/* 夢占い辞典：見出し語の読み */
+.line-name .yomi { font-weight: 400; font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.04em; }
+
+/* カラー診断のテーマカラー：色点（.emblem）にだけ使う */
+[data-color="sakura"]   { --type-color: #c98a9a; }
+[data-color="yamabuki"] { --type-color: #d9a21b; }
+[data-color="wakaba"]   { --type-color: #7f9f4f; }
+[data-color="sora"]     { --type-color: #6f9cc4; }
+[data-color="fuji"]     { --type-color: #9783b5; }
+[data-color="kinari"]   { --type-color: #cbbd9f; }
+
 /* ---------- フッター ---------- */
 footer.site-footer {
   margin-top: var(--s6);
@@ -838,6 +872,14 @@ footer.site-footer a {
 }
 
 footer.site-footer .ai-note { font-size: 0.8125rem; }
+
+/* ---------- 文書ページ（プライバシーポリシー・運営者情報）：段落と箇条の間を余白で区切るだけ ---------- */
+.doc p + p,
+.doc p + ul,
+.doc ul + p { margin-top: var(--s2); }
+.doc ul { margin: 0; padding-left: 1.25em; }
+.doc li + li { margin-top: 4px; }
+.doc-meta { margin-top: var(--s5); font-size: 0.8125rem; color: var(--muted); }
 
 /* ---------- 幅が広い画面 ---------- */
 @media (min-width: 720px) {

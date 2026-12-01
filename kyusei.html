@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>九星気学（本命星）｜まいにち占い箱</title>
+<meta name="description" content="生年月日から九星気学の本命星を出して、その星の性格の傾向を読む娯楽コンテンツです。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="九星気学（本命星）｜まいにち占い箱">
+<meta property="og:description" content="生年月日から九星気学の本命星を出して、その星の性格の傾向を読む娯楽コンテンツです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/kyusei.html">
+<meta property="og:image" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="brand-bar" aria-label="サイト">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M3 12.5h18M12 11v3"/>
+      </svg>
+      まいにち占い箱
+    </a>
+  </nav>
+
+  <header class="site-header">
+    <h1 class="site-name">九星<span class="accent">気学</span></h1>
+    <p class="site-tagline">生年月日から出す本命星で見る、あなたの傾向</p>
+  </header>
+
+  <div class="notice">
+    <strong>はじめる前に</strong><br>
+    この九星気学の読み物は、楽しむための娯楽コンテンツです。生まれた年から出す本命星で読むテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+  </div>
+
+  <noscript>
+    <div class="notice">このページはブラウザの JavaScript を使って動きます。JavaScript を有効にしてご利用ください。</div>
+  </noscript>
+
+  <form class="date-form" id="kyusei-form" novalidate>
+    <label for="birthdate">生年月日</label>
+    <input type="date" id="birthdate" name="birthdate" autocomplete="bday">
+    <p class="form-hint">入力した生年月日は、この画面の中で計算に使うだけです。保存や送信はしません。</p>
+    <p class="error" id="kyusei-error" role="alert" hidden></p>
+    <div class="btn-row">
+      <button type="submit" class="btn" id="kyusei-btn">本命星を見る</button>
+    </div>
+  </form>
+
+  <section id="kyusei-result" aria-labelledby="kyusei-name" hidden>
+    <div class="result-card">
+      <div class="result-hero">
+        <p class="result-label">あなたの本命星は</p>
+        <span class="number-emblem" id="kyusei-number"></span>
+        <p class="result-name" id="kyusei-name"></p>
+        <p class="calc-steps" id="kyusei-steps"></p>
+        <p class="calc-steps" id="kyusei-shift" hidden></p>
+      </div>
+
+      <div class="result-block">
+        <h3>性格の傾向</h3>
+        <p id="kyusei-text"></p>
+      </div>
+
+      <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
+      <p class="result-note">この診断はAIを使って作成しています。</p>
+    </div>
+
+    <div class="notice">
+      この九星気学の読み物は、楽しむための娯楽コンテンツです。生まれた年から出す本命星で読むテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="kyusei-retry">別の日付で見る</button>
+      <a class="btn secondary" href="seiza.html">星座占いへ</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">本命星の出し方</h2>
+  <div class="notice">
+    生まれた年（西暦）の各桁を1桁になるまで足し、11からその数を引きます。10以上になったときは、さらに9を引きます（例：2024年生まれ → 2+0+2+4 = 8 → 11−8 = 3 → 三碧木星）。<strong>九星気学では立春で年を区切るため、このサイトでは2月4日より前（1月1日〜2月3日）に生まれた方は、前の年として計算します。</strong>実際の立春の日は年によって2月3日〜5日でずれますが、ここでは毎年2月4日に固定しています。このページでは本命星の性格の傾向だけを読み、方位や時期の良し悪しは扱いません。
+  </div>
+  <div class="shelf" id="kyusei-list"></div>
+
+  <footer class="site-footer">
+    <p><a href="index.html">トップへ戻る</a>｜まいにち占い箱</p>
+    <p>娯楽として楽しむ読み物です。個別の鑑定・相談は受け付けていません。</p>
+    <p class="ai-note">このサイトはAIを使って作成・運営しています。</p>
+    <p><a href="privacy.html">プライバシーポリシー</a>｜<a href="about.html">運営者情報・お問い合わせ</a></p>
+  </footer>
+
+</div>
+<script src="daily.js"></script>
+<script src="seitan.js"></script>
+<script src="kyusei.js"></script>
+<script src="kyusei-app.js"></script>
+</body>
+</html>

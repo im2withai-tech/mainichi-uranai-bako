@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日の一枚｜まいにち占い箱</title>
+<meta name="description" content="このサイトのオリジナルカード12枚から、日付をもとに今日の一枚を選んで、そのテーマを読む娯楽コンテンツです。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="今日の一枚｜まいにち占い箱">
+<meta property="og:description" content="このサイトのオリジナルカード12枚から、日付をもとに今日の一枚を選んで、そのテーマを読む娯楽コンテンツです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/rune.html">
+<meta property="og:image" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="brand-bar" aria-label="サイト">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M3 12.5h18M12 11v3"/>
+      </svg>
+      まいにち占い箱
+    </a>
+  </nav>
+
+  <header class="site-header">
+    <h1 class="site-name">今日の<span class="accent">一枚</span></h1>
+    <p class="site-tagline">このサイトのオリジナルカード12枚から選ぶ、今日のテーマ</p>
+  </header>
+
+  <div class="notice">
+    <strong>はじめに</strong><br>
+    この「今日の一枚」は、楽しむための娯楽コンテンツです。日付をもとに選ぶオリジナルカードのテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+  </div>
+
+  <noscript>
+    <div class="notice">このページはブラウザの JavaScript を使って動きます。JavaScript を有効にしてご利用ください。</div>
+  </noscript>
+
+  <section id="rune-result" aria-labelledby="rune-name" hidden>
+    <div class="result-card">
+      <div class="result-hero">
+        <p class="result-label">今日の一枚<span id="rune-date"></span></p>
+        <span class="number-emblem" id="rune-mark" aria-hidden="true"></span>
+        <p class="result-name" id="rune-name"></p>
+        <p class="calc-steps" id="rune-theme"></p>
+      </div>
+
+      <div class="result-block hint">
+        <h3>今日のひとこと</h3>
+        <p id="rune-text"></p>
+      </div>
+      <p class="result-note" id="rune-note"></p>
+
+      <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
+      <p class="result-note">この診断はAIを使って作成しています。</p>
+    </div>
+
+    <div class="notice">
+      この「今日の一枚」は、楽しむための娯楽コンテンツです。日付をもとに選ぶオリジナルカードのテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+    </div>
+
+    <div class="btn-row">
+      <a class="btn secondary" href="color.html">カラー診断へ</a>
+      <a class="btn secondary" href="yume.html">夢占い辞典へ</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">12枚のカード</h2>
+  <div class="notice">
+    「今日の一枚」は、<strong>このサイトのオリジナルカード</strong>です。名前と記号はこのサイトで作ったもので、ほかのカード占いや文字の意味とは関係ありません。カードは日付をもとに選んでいて、同じ日なら誰が見ても同じ一枚になります。
+  </div>
+  <div class="shelf" id="rune-list"></div>
+
+  <footer class="site-footer">
+    <p><a href="index.html">トップへ戻る</a>｜まいにち占い箱</p>
+    <p>娯楽として楽しむ読み物です。個別の鑑定・相談は受け付けていません。</p>
+    <p class="ai-note">このサイトはAIを使って作成・運営しています。</p>
+    <p><a href="privacy.html">プライバシーポリシー</a>｜<a href="about.html">運営者情報・お問い合わせ</a></p>
+  </footer>
+
+</div>
+<script src="daily.js"></script>
+<script src="rune.js"></script>
+<script src="rune-app.js"></script>
+</body>
+</html>

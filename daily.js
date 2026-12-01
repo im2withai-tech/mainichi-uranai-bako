@@ -90,6 +90,7 @@
     NOTE: NOTE,
     localDateString: localDateString,
     parseDateString: parseDateString,
+    dayNumber: dayNumber,
     indexForDate: indexForDate,
     pickForDate: pickForDate,
     formatJa: formatJa

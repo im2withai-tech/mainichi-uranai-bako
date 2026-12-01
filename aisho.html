@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>相性診断｜まいにち占い箱</title>
+<meta name="description" content="ふたりの生年月日から出す誕生数の組み合わせで、ふたりのテーマを読む娯楽コンテンツです。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="相性診断｜まいにち占い箱">
+<meta property="og:description" content="ふたりの生年月日から出す誕生数の組み合わせで、ふたりのテーマを読む娯楽コンテンツです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/aisho.html">
+<meta property="og:image" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="brand-bar" aria-label="サイト">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M3 12.5h18M12 11v3"/>
+      </svg>
+      まいにち占い箱
+    </a>
+  </nav>
+
+  <header class="site-header">
+    <h1 class="site-name">相性<span class="accent">診断</span></h1>
+    <p class="site-tagline">ふたりの誕生数の掛け合わせで見る、組み合わせのテーマ</p>
+  </header>
+
+  <div class="notice">
+    <strong>はじめる前に</strong><br>
+    この相性診断は、楽しむための娯楽コンテンツです。ふたりの生年月日の数字から読むテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+  </div>
+
+  <noscript>
+    <div class="notice">このページはブラウザの JavaScript を使って動きます。JavaScript を有効にしてご利用ください。</div>
+  </noscript>
+
+  <form class="date-form" id="aisho-form" novalidate>
+    <div class="field">
+      <label for="birthdate1">1人目の生年月日</label>
+      <input type="date" id="birthdate1" name="birthdate1">
+    </div>
+    <div class="field">
+      <label for="birthdate2">2人目の生年月日</label>
+      <input type="date" id="birthdate2" name="birthdate2">
+    </div>
+    <p class="form-hint">入力した生年月日は、この画面の中で計算に使うだけです。保存や送信はしません。</p>
+    <p class="error" id="aisho-error" role="alert" hidden></p>
+    <div class="btn-row">
+      <button type="submit" class="btn" id="aisho-btn">組み合わせを見る</button>
+    </div>
+  </form>
+
+  <section id="aisho-result" aria-labelledby="aisho-title" hidden>
+    <div class="result-card">
+      <div class="result-hero">
+        <p class="result-label">ふたりの組み合わせは</p>
+        <span class="number-emblem" id="aisho-pair"></span>
+        <p class="result-name" id="aisho-title"></p>
+        <p class="calc-steps" id="aisho-steps"></p>
+        <p class="calc-steps" id="aisho-master" hidden>誕生数が11または22の方は、組み合わせでは11を1+1 = 2、22を2+2 = 4として読んでいます。</p>
+      </div>
+
+      <div class="result-block">
+        <h3>ふたりのテーマ</h3>
+        <p id="aisho-text"></p>
+      </div>
+      <div class="result-block">
+        <h3>この診断について</h3>
+        <p>ふたりの相性の良し悪しを決めたり、点数や順位をつけたりするものではありません。相手の気持ちや関係のゆくえを言い当てるものでもありません。実在の人を傷つけたり、からかったりする使い方はしないでください。</p>
+      </div>
+
+      <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
+      <p class="result-note">この診断はAIを使って作成しています。</p>
+    </div>
+
+    <div class="notice">
+      この相性診断は、楽しむための娯楽コンテンツです。ふたりの生年月日の数字から読むテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="aisho-retry">別の組み合わせで見る</button>
+      <a class="btn secondary" href="seitan.html">誕生日運勢へ</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">組み合わせの読み方</h2>
+  <div class="notice">
+    ふたりそれぞれの生年月日から、<a href="seitan.html">誕生日運勢</a>と同じ方法で「誕生数」を出します。そのうえで、1人目の数のテーマと2人目の数のテーマを掛け合わせ、ふたりの数を足して1桁にした数から、組み合わせのひとことを読みます（例：3と5 → 3+5 = 8）。どの組み合わせにも良し悪しや点数はつけていません。
+  </div>
+
+  <footer class="site-footer">
+    <p><a href="index.html">トップへ戻る</a>｜まいにち占い箱</p>
+    <p>娯楽として楽しむ読み物です。個別の鑑定・相談は受け付けていません。</p>
+    <p class="ai-note">このサイトはAIを使って作成・運営しています。</p>
+    <p><a href="privacy.html">プライバシーポリシー</a>｜<a href="about.html">運営者情報・お問い合わせ</a></p>
+  </footer>
+
+</div>
+<script src="daily.js"></script>
+<script src="seitan.js"></script>
+<script src="aisho.js"></script>
+<script src="aisho-app.js"></script>
+</body>
+</html>

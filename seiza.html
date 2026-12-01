@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星座占い｜まいにち占い箱</title>
+<meta name="description" content="生年月日から12星座を出して、その星座の性格の傾向と「今日のテーマ」を読む娯楽コンテンツです。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="星座占い｜まいにち占い箱">
+<meta property="og:description" content="生年月日から12星座を出して、その星座の性格の傾向と「今日のテーマ」を読む娯楽コンテンツです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/seiza.html">
+<meta property="og:image" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="brand-bar" aria-label="サイト">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M3 12.5h18M12 11v3"/>
+      </svg>
+      まいにち占い箱
+    </a>
+  </nav>
+
+  <header class="site-header">
+    <h1 class="site-name">星座<span class="accent">占い</span></h1>
+    <p class="site-tagline">生年月日から出す12星座で見る、あなたの傾向と今日のテーマ</p>
+  </header>
+
+  <div class="notice">
+    <strong>はじめる前に</strong><br>
+    この星座占いは、楽しむための娯楽コンテンツです。生まれた日付から決まる星座で読むテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+  </div>
+
+  <noscript>
+    <div class="notice">このページはブラウザの JavaScript を使って動きます。JavaScript を有効にしてご利用ください。</div>
+  </noscript>
+
+  <form class="date-form" id="seiza-form" novalidate>
+    <label for="birthdate">生年月日</label>
+    <input type="date" id="birthdate" name="birthdate" autocomplete="bday">
+    <p class="form-hint">入力した生年月日は、この画面の中で計算に使うだけです。保存や送信はしません。</p>
+    <p class="error" id="seiza-error" role="alert" hidden></p>
+    <div class="btn-row">
+      <button type="submit" class="btn" id="seiza-btn">星座を見る</button>
+    </div>
+  </form>
+
+  <section id="seiza-result" aria-labelledby="seiza-name" hidden>
+    <div class="result-card">
+      <div class="result-hero">
+        <p class="result-label">あなたの星座は</p>
+        <p class="result-name" id="seiza-name"></p>
+        <p class="calc-steps" id="seiza-period"></p>
+      </div>
+
+      <div class="result-block">
+        <h3>性格の傾向</h3>
+        <p id="seiza-text"></p>
+      </div>
+      <div class="result-block hint">
+        <h3>今日のテーマ<span id="seiza-theme-date"></span></h3>
+        <p id="seiza-theme"></p>
+      </div>
+      <p class="result-note" id="seiza-theme-note"></p>
+
+      <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
+      <p class="result-note">この診断はAIを使って作成しています。</p>
+    </div>
+
+    <div class="notice">
+      この星座占いは、楽しむための娯楽コンテンツです。生まれた日付から決まる星座で読むテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="seiza-retry">別の日付で見る</button>
+      <a class="btn secondary" href="eto.html">干支占いへ</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">星座の区切り</h2>
+  <div class="notice">
+    このサイトでは、一般的な西洋占星術の区切りを、毎年同じ日付として使っています（例：おひつじ座は3月21日〜4月19日生まれ）。実際の境目は生まれた年によって1日前後ずれることがあるため、境目の日に生まれた方は、となりの星座の文もあわせて楽しんでみてください。今日のテーマは、日付と星座をもとに選んでいて、同じ日・同じ星座なら誰が見ても同じ文になります。
+  </div>
+  <div class="shelf" id="seiza-list"></div>
+
+  <footer class="site-footer">
+    <p><a href="index.html">トップへ戻る</a>｜まいにち占い箱</p>
+    <p>娯楽として楽しむ読み物です。個別の鑑定・相談は受け付けていません。</p>
+    <p class="ai-note">このサイトはAIを使って作成・運営しています。</p>
+    <p><a href="privacy.html">プライバシーポリシー</a>｜<a href="about.html">運営者情報・お問い合わせ</a></p>
+  </footer>
+
+</div>
+<script src="daily.js"></script>
+<script src="seitan.js"></script>
+<script src="seiza.js"></script>
+<script src="seiza-app.js"></script>
+</body>
+</html>
