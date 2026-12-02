@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>名前の画数占い｜まいにち占い箱</title>
+<title>かな名前の画数占い｜まいにち占い箱</title>
 <meta name="description" content="ひらがな・カタカナで入力したお名前の画数から数を出して、そのテーマを読む娯楽コンテンツです。">
 <meta name="theme-color" content="#fbfaf7">
-<meta property="og:title" content="名前の画数占い｜まいにち占い箱">
+<meta property="og:title" content="かな名前の画数占い｜まいにち占い箱">
 <meta property="og:description" content="ひらがな・カタカナで入力したお名前の画数から数を出して、そのテーマを読む娯楽コンテンツです。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/kakusu.html">
@@ -29,8 +29,13 @@
   </nav>
 
   <header class="site-header">
-    <h1 class="site-name">かな名前の<span class="accent">画数占い</span></h1>
-    <p class="site-tagline">ひらがな・カタカナで見る、名前のテーマ</p>
+    <div class="page-hero" data-line="kakusu">
+      <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 19.5l1-4L16 5a2.1 2.1 0 0 1 3 3L8.5 18.5z"/><path d="M14 7l3 3M5.5 15.5l3 3"/></svg></span>
+      <div class="page-hero-text">
+        <h1 class="site-name">かな名前の<span class="accent">画数占い</span></h1>
+        <p class="site-tagline">ひらがな・カタカナで見る、名前のテーマ</p>
+      </div>
+    </div>
   </header>
 
   <div class="notice">
@@ -46,6 +51,7 @@
     <label for="kakusu-name">お名前（ひらがな・カタカナ）</label>
     <input type="text" id="kakusu-name" autocomplete="off" maxlength="30" placeholder="例：たなか はなこ">
     <p class="form-hint">漢字の画数データは持っていないため、ひらがな・カタカナだけで計算します。入力したお名前は、この画面の中で計算に使うだけです。保存や送信はしません。</p>
+    <p class="form-hint">名付けや改名の判断には使わず、楽しむための読み物としてお使いください。</p>
     <p class="error" id="kakusu-error" role="alert" hidden></p>
     <div class="btn-row">
       <button type="submit" class="btn" id="kakusu-btn">画数を見る</button>

@@ -55,6 +55,8 @@
     }
     errorEl.hidden = true;
 
+    // 星座の記号（飾り。aria-hidden）。U+FE0E を付けて絵文字ではなく文字の形で出す
+    document.getElementById('seiza-symbol').textContent = r.sign.symbol ? r.sign.symbol + '\uFE0E' : '';
     document.getElementById('seiza-name').textContent = r.sign.name;
     document.getElementById('seiza-period').textContent = r.period;
     document.getElementById('seiza-text').textContent = r.sign.text;

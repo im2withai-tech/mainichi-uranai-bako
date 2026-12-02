@@ -29,8 +29,13 @@
   </nav>
 
   <header class="site-header">
-    <h1 class="site-name">星座<span class="accent">占い</span></h1>
-    <p class="site-tagline">生年月日から出す12星座で見る、あなたの傾向と今日のテーマ</p>
+    <div class="page-hero" data-line="seiza">
+      <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.5Q10.8 9.2 16.5 10 10.8 10.8 10 16.5 9.2 10.8 3.5 10 9.2 9.2 10 3.5z"/><circle cx="18" cy="17.5" r="1.5"/><circle cx="18.5" cy="5" r="1"/></svg></span>
+      <div class="page-hero-text">
+        <h1 class="site-name">星座<span class="accent">占い</span></h1>
+        <p class="site-tagline">生年月日から出す12星座で見る、あなたの傾向と今日のテーマ</p>
+      </div>
+    </div>
   </header>
 
   <div class="notice">
@@ -56,6 +61,7 @@
     <div class="result-card">
       <div class="result-hero">
         <p class="result-label">あなたの星座は</p>
+        <span class="number-emblem sign-glyph" id="seiza-symbol" aria-hidden="true"></span>
         <p class="result-name" id="seiza-name"></p>
         <p class="calc-steps" id="seiza-period"></p>
       </div>

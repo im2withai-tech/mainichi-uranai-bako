@@ -48,6 +48,8 @@
       '／ふたりの数：' + p.a + '+' + p.b + ' → ' + p.relation;
     document.getElementById('aisho-master').hidden = !(r.first.master || r.second.master);
     document.getElementById('aisho-text').textContent = p.text;
+    document.getElementById('aisho-next').textContent = p.next;
+    document.getElementById('aisho-next-care').textContent = aisho.NEXT_STEP_CARE;
 
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });

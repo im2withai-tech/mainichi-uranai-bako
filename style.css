@@ -363,6 +363,153 @@ a.line-card::after {
 
 .line-card.disabled .line-name { color: var(--muted); font-weight: 700; }
 
+/* ---------- ライン色（アイコンタイルにだけ使う。2026-12-01 第3次改修）----------
+ * --line-color：線画の色（白・淡い地の上でコントラスト比 4.5 以上）
+ * 準備中のアイコンは --line-color ではなく --control（地 #f0efed の上で約 3.3:1。無効状態の飾り）
+ * --line-wash ：アイコンタイルの淡い地 */
+[data-line]            { --line-color: var(--muted); --line-wash: #f0efed; }
+[data-line="shindan"]  { --line-color: #7d5800; --line-wash: #f8f2e4; }
+[data-line="seitan"]   { --line-color: #a05a36; --line-wash: #f7ece5; }
+[data-line="seiza"]    { --line-color: #46586e; --line-wash: #eaeef2; }
+[data-line="eto"]      { --line-color: #4e6a3c; --line-wash: #edf3e9; }
+[data-line="kyusei"]   { --line-color: #615a86; --line-wash: #ecebf2; }
+[data-line="color"]    { --line-color: #8f5367; --line-wash: #f3eaed; }
+[data-line="aisho"]    { --line-color: #a34a5e; --line-wash: #f5e8eb; }
+[data-line="yume"]     { --line-color: #3e6a67; --line-wash: #eaf3f3; }
+[data-line="rune"]     { --line-color: #436385; --line-wash: #e8eef4; }
+[data-line="kakusu"]   { --line-color: #96563a; --line-wash: #f6ebe6; }
+
+/* アイコンタイル：淡い地の正方形＋線画（自作のインライン SVG） */
+.line-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+  background: var(--line-wash);
+  color: var(--line-color);
+}
+
+.line-icon svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------- トップの診断ライン：タイルのグリッド ----------
+ * 夢占い辞典の一覧（#yume-list）も .line-list／.line-card を使うので、
+ * タイル化はトップ（.is-top のヘッダーの後ろ）の一覧だけに限定する。 */
+.is-top ~ .line-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  border-top: 0;
+}
+
+@media (min-width: 560px) {
+  .is-top ~ .line-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.is-top ~ .line-list .line-card {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.12s ease;
+}
+
+.is-top ~ .line-list a.line-card { padding-right: 36px; }
+.is-top ~ .line-list a.line-card::after { right: 16px; }
+
+@media (hover: hover) {
+  .is-top ~ .line-list a.line-card:hover { border-color: var(--line-strong); }
+  .is-top ~ .line-list a.line-card:hover::after { right: 12px; }
+}
+
+.is-top ~ .line-list .line-body {
+  display: block;
+  min-width: 0;
+}
+
+.is-top ~ .line-list .line-name {
+  gap: 0 var(--s1);
+  font-size: 1rem;
+}
+
+.is-top ~ .line-list .line-desc {
+  display: block;
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+/* 準備中：同じタイル形のまま、地を生成りにして線を控えめに */
+.is-top ~ .line-list .line-card.disabled { background: transparent; }
+.line-card.disabled .line-icon { background: var(--line-wash); color: var(--control); }
+
+/* ---------- 各ラインページの冒頭：アイコンタイル＋見出し＋タグライン ---------- */
+.page-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.page-hero .line-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.page-hero .line-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.page-hero-text { min-width: 0; }
+
+/* ---------- 性格タイプ診断：タイプ別の道具アイコン（自作の線画。色はタイプ色）---------- */
+.type-icon {
+  display: block;
+  flex: none;
+  color: var(--type-color);
+}
+
+.type-icon svg { display: block; width: 100%; height: 100%; }
+
+/* アイコンを置いた場所では、同じ役目の色点（short を持つ .emblem）は DOM に残して見た目だけ隠す */
+.type-icon.is-main ~ .result-label .emblem,
+.type-icon.is-sub ~ .sub-body .emblem,
+.shelf-card .type-icon + .emblem { display: none; }
+
+/* 結果のメインタイプ：48px、ラベルの上に置く */
+.type-icon.is-main { width: 48px; height: 48px; margin: 0 0 var(--s2); }
+
+/* サブタイプ：32px、本文の左に置く */
+.sub-card { display: flex; align-items: flex-start; gap: var(--s2); }
+.type-icon.is-sub { width: 32px; height: 32px; margin-top: 2px; }
+
+/* 道具の棚：色点の代わりに 20px のアイコン（1行目の文字の高さに合わせる） */
+.type-icon.is-shelf { width: 20px; height: 20px; align-self: flex-start; margin-top: 3px; }
+
+/* ---------- カラー診断：結果の色丸を大きく（一覧の色点は 10px のまま） ---------- */
+#color-card .result-hero .emblem {
+  width: 28px;
+  height: 28px;
+}
+
+/* ---------- 星座占い：星座の記号を大きな飾りとして置く（記号が出ない環境でも高さを保つ）---------- */
+/* 後に書いた .number-emblem の font ショートハンドに負けないよう、詳細度を上げる（2026-12-02 監査対応） */
+.number-emblem.sign-glyph {
+  min-height: 1em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
 /* ---------- 診断フォーム ---------- */
 /* 進捗：上部に固定。細い線のバーだけで、影はつけない */
 .progress-wrap {

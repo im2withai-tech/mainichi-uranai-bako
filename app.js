@@ -110,6 +110,8 @@
     currentMainId = result.main;
 
     document.getElementById('result-main-card').setAttribute('data-type', main.id);
+    // タイプ別の道具アイコン（shelf.js の定数 SVG。emblem の short とは別の要素）
+    shelf.setTypeIcon(document.getElementById('result-main-icon'), main.id);
     document.getElementById('result-main-emblem').textContent = main.short;
     document.getElementById('result-main-name').textContent = main.name;
     document.getElementById('result-main-tagline').textContent = main.tagline;
@@ -118,6 +120,7 @@
     document.getElementById('result-hint').textContent = main.hint;
 
     document.getElementById('result-sub-card').setAttribute('data-type', sub.id);
+    shelf.setTypeIcon(document.getElementById('result-sub-icon'), sub.id);
     document.getElementById('result-sub-emblem').textContent = sub.short;
     document.getElementById('result-sub-name').textContent = sub.name;
     document.getElementById('result-sub-comment').textContent = sub.subComment;
