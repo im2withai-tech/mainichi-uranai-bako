@@ -9,6 +9,7 @@
   }
 
   var kakusu = window.MAINICHI_KAKUSU;
+  var extras = window.MAINICHI_EXTRAS;
 
   var inputEl = document.getElementById('kakusu-name');
   var errorEl = document.getElementById('kakusu-error');
@@ -46,6 +47,12 @@
     document.getElementById('kakusu-master').hidden = !r.master;
     document.getElementById('kakusu-text').textContent = res.text;
     document.getElementById('kakusu-hint').textContent = res.hint;
+    // 第4次改修：観点分け・ラッキー提案・この占いについて（表示のみ）
+    document.getElementById('kakusu-people').textContent = res.people;
+    document.getElementById('kakusu-daily').textContent = res.daily;
+    extras.fillLucky(document.getElementById('kakusu-lucky'), res.lucky);
+    document.getElementById('kakusu-lucky-note').textContent = extras.LUCKY_NOTE;
+    document.getElementById('kakusu-about').textContent = kakusu.ABOUT;
 
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });

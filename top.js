@@ -13,7 +13,13 @@
     document.getElementById('daily-date').textContent = daily.formatJa(today);
     document.getElementById('daily-item').textContent = '今日の道具：' + msg.item;
     document.getElementById('daily-text').textContent = msg.text;
-    document.getElementById('daily-note').textContent = daily.NOTE;
+    // 第4次改修：人とのやりとり・ラッキーフード・決め方（表示のみ）
+    var extras = window.MAINICHI_EXTRAS;
+    document.getElementById('daily-people').textContent = msg.people;
+    extras.fillLucky(document.getElementById('daily-lucky'), msg.lucky);
+    // 注記は1段にまとめる：娯楽の明記（NOTE）＋決め方（HOW_NOTE）＋ラッキー提案の注記
+    document.getElementById('daily-note').textContent =
+      daily.NOTE + daily.HOW_NOTE + extras.LUCKY_NOTE.replace(/^※/, '');
     document.getElementById('daily').hidden = false;
   }
 

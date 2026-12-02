@@ -11,6 +11,7 @@
 
   var kyusei = window.MAINICHI_KYUSEI;
   var daily = window.MAINICHI_DAILY;
+  var extras = window.MAINICHI_EXTRAS;
 
   var inputEl = document.getElementById('birthdate');
   var errorEl = document.getElementById('kyusei-error');
@@ -66,6 +67,12 @@
     shiftEl.hidden = !r.shifted;
     document.getElementById('kyusei-text').textContent = r.info.text;
     document.getElementById('kyusei-hint').textContent = r.info.hint;
+    // 第4次改修：観点分け・ラッキー提案・この占いについて（表示のみ）
+    document.getElementById('kyusei-relations').textContent = r.info.relations;
+    document.getElementById('kyusei-work').textContent = r.info.work;
+    extras.fillLucky(document.getElementById('kyusei-lucky'), r.info.lucky);
+    document.getElementById('kyusei-lucky-note').textContent = extras.LUCKY_NOTE;
+    document.getElementById('kyusei-about').textContent = kyusei.ABOUT;
 
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });

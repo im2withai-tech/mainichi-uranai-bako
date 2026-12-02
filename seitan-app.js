@@ -12,6 +12,7 @@
 
   var seitan = window.MAINICHI_SEITAN;
   var daily = window.MAINICHI_DAILY;
+  var extras = window.MAINICHI_EXTRAS;
 
   var inputEl = document.getElementById('birthdate');
   var errorEl = document.getElementById('seitan-error');
@@ -46,6 +47,12 @@
     document.getElementById('seitan-master').hidden = !r.master;
     document.getElementById('seitan-text').textContent = res.text;
     document.getElementById('seitan-hint').textContent = res.hint;
+    // 第4次改修：観点分け・ラッキー提案・この占いについて（表示のみ）
+    document.getElementById('seitan-relations').textContent = res.relations;
+    document.getElementById('seitan-work').textContent = res.work;
+    extras.fillLucky(document.getElementById('seitan-lucky'), res.lucky);
+    document.getElementById('seitan-lucky-note').textContent = extras.LUCKY_NOTE;
+    document.getElementById('seitan-about').textContent = seitan.ABOUT;
 
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });

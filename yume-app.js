@@ -5,6 +5,7 @@
   'use strict';
 
   var yume = window.MAINICHI_YUME;
+  var extras = window.MAINICHI_EXTRAS;
 
   var inputEl = document.getElementById('yume-q');
   var listEl = document.getElementById('yume-list');
@@ -30,6 +31,18 @@
       desc.textContent = e.text;
       card.appendChild(name);
       card.appendChild(desc);
+      // 第4次改修：もうひとつの楽しみ方・ラッキー提案（表示のみ）
+      var more = document.createElement('p');
+      more.className = 'line-more';
+      more.textContent = e.more;
+      card.appendChild(more);
+      (e.lucky || []).forEach(function (it) {
+        var lk = document.createElement('p');
+        lk.className = 'line-more';
+        lk.appendChild(extras.kindLabel(it.kind, document));
+        lk.appendChild(document.createTextNode(it.text));
+        card.appendChild(lk);
+      });
       listEl.appendChild(card);
     });
     var filtered = yume.normalize(q) !== '';
@@ -44,6 +57,9 @@
     ev.preventDefault(); // 送信はしない（画面内で絞り込むだけ）
     render();
   });
+
+  document.getElementById('yume-lucky-note').textContent = extras.LUCKY_NOTE;
+  document.getElementById('yume-about').textContent = yume.ABOUT;
 
   render();
 })();

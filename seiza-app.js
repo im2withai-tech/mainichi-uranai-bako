@@ -11,6 +11,7 @@
 
   var seiza = window.MAINICHI_SEIZA;
   var daily = window.MAINICHI_DAILY;
+  var extras = window.MAINICHI_EXTRAS;
 
   var inputEl = document.getElementById('birthdate');
   var errorEl = document.getElementById('seiza-error');
@@ -62,7 +63,19 @@
     document.getElementById('seiza-text').textContent = r.sign.text;
     document.getElementById('seiza-theme-date').textContent = '（' + daily.formatJa(today) + '）';
     document.getElementById('seiza-theme').textContent = r.theme;
-    document.getElementById('seiza-theme-note').textContent = seiza.THEME_NOTE;
+    // 決め方の注記は1か所にまとめる（テーマの注記＋決め方・明日は別・天体計算ではないこと）
+    document.getElementById('seiza-theme-note').textContent = seiza.THEME_NOTE + seiza.HOW_NOTE;
+    // 第4次改修：観点分け・ラッキー提案・決め方・この占いについて（表示のみ。
+    // 今日の追加項目は、既存の themeIndex が選んだ番号の THEME_DETAILS を出すだけ）。
+    // 品質審査1回目の指摘で、ラッキー提案は「今日のラッキー提案」の1か所に寄せた（星座ごとの固定の提案は表示しない）
+    document.getElementById('seiza-relations').textContent = r.sign.relations;
+    document.getElementById('seiza-work').textContent = r.sign.work;
+    var td = seiza.THEME_DETAILS[seiza.themeIndex(today, r.index)];
+    document.getElementById('seiza-today-people').textContent = td.people;
+    document.getElementById('seiza-today-work').textContent = td.work;
+    extras.fillLucky(document.getElementById('seiza-today-lucky'), td.lucky);
+    document.getElementById('seiza-lucky-note').textContent = extras.LUCKY_NOTE;
+    document.getElementById('seiza-about').textContent = seiza.ABOUT;
 
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });

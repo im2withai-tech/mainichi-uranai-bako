@@ -11,6 +11,7 @@
 
   var aisho = window.MAINICHI_AISHO;
   var daily = window.MAINICHI_DAILY;
+  var extras = window.MAINICHI_EXTRAS;
 
   var input1 = document.getElementById('birthdate1');
   var input2 = document.getElementById('birthdate2');
@@ -50,6 +51,14 @@
     document.getElementById('aisho-text').textContent = p.text;
     document.getElementById('aisho-next').textContent = p.next;
     document.getElementById('aisho-next-care').textContent = aisho.NEXT_STEP_CARE;
+    // 第4次改修：役回り・過ごし方・ラッキー提案・背景（表示のみ。計算は compute の結果をそのまま使う）
+    document.getElementById('aisho-role1').textContent = '1人目（数' + p.a + '）：' + aisho.ROLES[p.a];
+    document.getElementById('aisho-role2').textContent = '2人目（数' + p.b + '）：' + aisho.ROLES[p.b];
+    var rd = aisho.RELATION_DETAILS[p.relation];
+    document.getElementById('aisho-scene').textContent = rd.scene;
+    extras.fillLucky(document.getElementById('aisho-lucky'), rd.lucky);
+    document.getElementById('aisho-lucky-note').textContent = extras.LUCKY_NOTE;
+    document.getElementById('aisho-about').textContent = aisho.ABOUT;
 
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });

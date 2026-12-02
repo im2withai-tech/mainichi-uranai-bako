@@ -7,6 +7,7 @@
 
   var rune = window.MAINICHI_RUNE;
   var daily = window.MAINICHI_DAILY;
+  var extras = window.MAINICHI_EXTRAS;
 
   var today = daily.localDateString(new Date());
   var card = rune.pickForDate(today);
@@ -18,6 +19,13 @@
     document.getElementById('rune-theme').textContent = 'テーマ：' + card.theme;
     document.getElementById('rune-text').textContent = card.text;
     document.getElementById('rune-note').textContent = rune.NOTE;
+    // 第4次改修：過ごし方・気にかけること・ラッキー提案・決め方・このカードについて（表示のみ）
+    document.getElementById('rune-scene').textContent = card.scene;
+    document.getElementById('rune-care').textContent = card.care;
+    extras.fillLucky(document.getElementById('rune-lucky'), card.lucky);
+    document.getElementById('rune-lucky-note').textContent = extras.LUCKY_NOTE;
+    document.getElementById('rune-how').textContent = '※' + rune.HOW_NOTE;
+    document.getElementById('rune-about').textContent = rune.ABOUT;
     document.getElementById('rune-result').hidden = false;
   }
 

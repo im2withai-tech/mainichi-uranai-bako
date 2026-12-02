@@ -11,6 +11,7 @@
 
   var eto = window.MAINICHI_ETO;
   var daily = window.MAINICHI_DAILY;
+  var extras = window.MAINICHI_EXTRAS;
 
   var inputEl = document.getElementById('birthdate');
   var errorEl = document.getElementById('eto-error');
@@ -62,6 +63,14 @@
     document.getElementById('eto-current-year').textContent = String(r.currentYear);
     document.getElementById('eto-year-theme').textContent = r.yearTheme;
     document.getElementById('eto-theme-note').textContent = eto.THEME_NOTE;
+    // 第4次改修：観点分け・ラッキー提案・はじめの一歩・この占いについて（表示のみ。
+    // はじめの一歩は、既存の yearThemeIndex が選んだ番号の YEAR_STEPS を出すだけ）
+    document.getElementById('eto-relations').textContent = r.eto.relations;
+    document.getElementById('eto-work').textContent = r.eto.work;
+    extras.fillLucky(document.getElementById('eto-lucky'), r.eto.lucky);
+    document.getElementById('eto-lucky-note').textContent = extras.LUCKY_NOTE;
+    document.getElementById('eto-year-step').textContent = eto.YEAR_STEPS[eto.yearThemeIndex(r.currentYear, r.index)];
+    document.getElementById('eto-about').textContent = eto.ABOUT;
 
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });

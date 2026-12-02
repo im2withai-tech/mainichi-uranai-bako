@@ -10,7 +10,9 @@
   --surface: #ffffff;
   --text: #24211d;        /* 墨 */
   --text-sub: #4a453e;
-  --muted: #6b655c;       /* 補足・ラベル（白・地の上でコントラスト比 4.5 以上） */
+  --muted: #58524a;       /* 補足・ラベル。2026-12-02 第4次改修で濃くした（旧 #6b655c＝地の上 5.53）。
+                           地 #fbfaf7 の上 7.39・白 7.72・#f0efed の上 6.72。--text-sub（9.10）より一段淡い */
+  --muted-weight: 500;    /* 補足テキストの太さ（第4次改修。細い字が薄く見える対策） */
   --line: #e6e2da;        /* 罫線 */
   --line-strong: #cfc9bd;
   --control: #8a8378;     /* ラジオの枠など（地の上で 3:1 以上） */
@@ -173,6 +175,7 @@ header.site-header.is-top {
 .site-tagline {
   margin: var(--s1) 0 0;
   color: var(--muted);
+  font-weight: var(--muted-weight);
   font-size: 0.9375rem;
   line-height: 1.7;
 }
@@ -185,7 +188,8 @@ header.site-header.is-top {
   border-bottom: 1px solid var(--line);
   font-size: 0.8125rem;
   line-height: 1.85;
-  color: var(--muted);
+  color: var(--text-sub); /* 娯楽の明記は読んでほしい文なので本文寄りの濃さに（第4次改修） */
+  font-weight: var(--muted-weight);
 }
 
 .notice strong {
@@ -265,6 +269,7 @@ h2.section-title::before {
 .daily-date {
   font-size: 0.8125rem;
   color: var(--muted);
+  font-weight: var(--muted-weight);
   letter-spacing: 0.04em;
 }
 
@@ -285,6 +290,7 @@ h2.section-title::before {
   margin: var(--s2) 0 0;
   font-size: 0.75rem;
   color: var(--muted);
+  font-weight: var(--muted-weight);
 }
 
 /* ---------- 診断ライン一覧：罫線で区切る行 ---------- */
@@ -334,7 +340,8 @@ a.line-card::after {
 
 .line-card .line-desc {
   margin: 4px 0 0;
-  color: var(--muted);
+  color: var(--text-sub); /* 第4次改修：--muted から本文寄りの濃さへ */
+  font-weight: var(--muted-weight);
   font-size: 0.875rem;
   line-height: 1.8;
 }
@@ -805,6 +812,7 @@ a.line-card::after {
   margin: 4px 0 0;
   font-size: 0.8125rem;
   color: var(--muted);
+  font-weight: var(--muted-weight);
   line-height: 1.7;
 }
 
@@ -824,6 +832,7 @@ a.line-card::after {
   margin: 0;
   font-size: 0.8125rem;
   color: var(--muted);
+  font-weight: var(--muted-weight);
 }
 
 .copy-status.ok { color: var(--ok); font-weight: 700; }
@@ -878,7 +887,7 @@ a.line-card::after {
 
 .shelf-body { min-width: 0; }
 .shelf-name { font-weight: 700; line-height: 1.6; }
-.shelf-tag { margin: 2px 0 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.7; }
+.shelf-tag { margin: 2px 0 0; color: var(--muted); font-weight: var(--muted-weight); font-size: 0.8125rem; line-height: 1.7; }
 
 /* 診断の後：自分のメインタイプの行に小さな印 */
 .shelf-card.is-current { background: var(--accent-wash); }
@@ -926,12 +935,13 @@ a.line-card::after {
 
 .date-form .btn-row { justify-content: flex-start; margin-bottom: 0; }
 
-.form-hint { margin: var(--s1) 0 0; font-size: 0.8125rem; color: var(--muted); line-height: 1.7; }
+.form-hint { margin: var(--s1) 0 0; font-size: 0.8125rem; color: var(--muted); font-weight: var(--muted-weight); line-height: 1.7; }
 
 .calc-steps {
   margin: var(--s1) 0 0;
   font-size: 0.8125rem;
   color: var(--muted);
+  font-weight: var(--muted-weight);
   line-height: 1.7;
   word-break: break-all;
 }
@@ -988,7 +998,7 @@ a.line-card::after {
 .date-form .field + .field { margin-top: var(--s3); }
 
 /* 夢占い辞典：見出し語の読み */
-.line-name .yomi { font-weight: 400; font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.04em; }
+.line-name .yomi { font-weight: var(--muted-weight); font-size: 0.8125rem; color: var(--muted); letter-spacing: 0.04em; }
 
 /* カラー診断のテーマカラー：色点（.emblem）にだけ使う */
 [data-color="sakura"]   { --type-color: #c98a9a; }
@@ -998,12 +1008,60 @@ a.line-card::after {
 [data-color="fuji"]     { --type-color: #9783b5; }
 [data-color="kinari"]   { --type-color: #cbbd9f; }
 
+/* ---------- 結果の追加項目（第4次改修：観点分け・ラッキー提案・この占いについて）----------
+ * 既存の .result-block を使い、増やすのは箇条の見た目と「この占いについて」の控えめな地だけ。 */
+.lucky-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lucky-list li + li { margin-top: var(--s1); }
+
+/* 種類名（「ラッキーフード：」等）は独立した行に置き、その下に提案の本文を続ける */
+.lucky-kind {
+  display: block;
+  margin: 0 0 2px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink); /* 白・地の上で 4.5 以上（既存の文字用の濃い金色） */
+}
+
+.result-block .result-note { margin-top: var(--s1); }
+
+/* 星座占い：今日の項目のあとに置く決め方の注記（固定の項目との間をあける） */
+.result-note.today-note { margin-bottom: var(--s4); }
+
+/* 同じ結果ブロック内で段落を続けるときの余白（インライン style の置き換え） */
+.result-block p.para-gap-s { margin-top: var(--s1); }
+.result-block p.para-gap { margin-top: var(--s2); }
+
+.result-block.about p {
+  color: var(--text-sub);
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+
+/* 夢占い辞典：各キーワードの追加の読み（line-desc と同じ声量で、ラベルだけ強める） */
+.line-card .line-more { margin: var(--s1) 0 0; color: var(--text-sub); font-weight: var(--muted-weight); font-size: 0.875rem; line-height: 1.8; }
+.line-card .line-more .lucky-kind { font-size: 0.75rem; }
+
+/* 夢占い辞典：一覧の上に置くラッキー提案の注記（一覧との間をあける） */
+.result-note.list-lead { margin: var(--s1) 0 var(--s2); }
+.line-list + .result-note { margin-top: var(--s3); }
+
+/* 今日のひとこと（トップ）：追加の行 */
+.daily-more { margin: var(--s2) 0 0; font-size: 0.9375rem; line-height: 1.8; color: var(--text-sub); }
+.daily-more + .daily-more { margin-top: var(--s1); }
+
 /* ---------- フッター ---------- */
 footer.site-footer {
   margin-top: var(--s6);
   padding-top: var(--s3);
   border-top: 1px solid var(--line);
   color: var(--muted);
+  font-weight: var(--muted-weight);
   font-size: 0.75rem;
   line-height: 1.8;
 }
@@ -1018,7 +1076,7 @@ footer.site-footer a {
   color: var(--text-sub);
 }
 
-footer.site-footer .ai-note { font-size: 0.8125rem; }
+footer.site-footer .ai-note { font-size: 0.8125rem; color: var(--text-sub); } /* AI 利用の明記の集約先（第4次改修） */
 
 /* ---------- 文書ページ（プライバシーポリシー・運営者情報）：段落と箇条の間を余白で区切るだけ ---------- */
 .doc p + p,
@@ -1026,7 +1084,7 @@ footer.site-footer .ai-note { font-size: 0.8125rem; }
 .doc ul + p { margin-top: var(--s2); }
 .doc ul { margin: 0; padding-left: 1.25em; }
 .doc li + li { margin-top: 4px; }
-.doc-meta { margin-top: var(--s5); font-size: 0.8125rem; color: var(--muted); }
+.doc-meta { margin-top: var(--s5); font-size: 0.8125rem; color: var(--muted); font-weight: var(--muted-weight); }
 
 /* ---------- 幅が広い画面 ---------- */
 @media (min-width: 720px) {

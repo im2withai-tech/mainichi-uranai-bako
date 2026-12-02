@@ -10,6 +10,7 @@
   }
 
   var color = window.MAINICHI_COLOR;
+  var extras = window.MAINICHI_EXTRAS;
 
   var formEl = document.getElementById('color-form');
   var errorEl = document.getElementById('color-error');
@@ -117,6 +118,12 @@
     document.getElementById('color-tagline').textContent = c.tagline;
     document.getElementById('color-text').textContent = c.text;
     document.getElementById('color-hint').textContent = c.hint;
+    // 第4次改修：観点分け・ラッキー提案・この診断について（表示のみ）
+    document.getElementById('color-people').textContent = c.people;
+    document.getElementById('color-alone').textContent = c.alone;
+    extras.fillLucky(document.getElementById('color-lucky'), c.lucky);
+    document.getElementById('color-lucky-note').textContent = extras.LUCKY_NOTE;
+    document.getElementById('color-about').textContent = color.ABOUT;
 
     resultEl.hidden = false;
     resultEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });

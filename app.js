@@ -14,6 +14,7 @@
   var logic = window.DOGUBAKO_LOGIC;
   var shelf = window.MAINICHI_SHELF;
   var share = window.MAINICHI_SHARE;
+  var extras = window.MAINICHI_EXTRAS;
 
   var formEl = document.getElementById('quiz-form');
   var progressEl = document.getElementById('progress-count');
@@ -118,6 +119,12 @@
     document.getElementById('result-strengths').textContent = main.strengths;
     document.getElementById('result-pitfalls').textContent = main.pitfalls;
     document.getElementById('result-hint').textContent = main.hint;
+    // 第4次改修：観点分け・ラッキー提案・この診断について（表示のみ。判定には関わらない）
+    document.getElementById('result-relations').textContent = main.relations;
+    document.getElementById('result-work').textContent = main.work;
+    extras.fillLucky(document.getElementById('result-lucky'), main.lucky);
+    document.getElementById('result-lucky-note').textContent = extras.LUCKY_NOTE;
+    document.getElementById('result-about').textContent = data.ABOUT;
 
     document.getElementById('result-sub-card').setAttribute('data-type', sub.id);
     shelf.setTypeIcon(document.getElementById('result-sub-icon'), sub.id);
