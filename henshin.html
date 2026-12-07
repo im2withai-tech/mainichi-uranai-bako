@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>返信のクセ診断｜まいにち占い箱</title>
+<meta name="description" content="8つの質問に答えると、メッセージの返し方の「速さ」と「温度」から、4つのタイプであなたの返信のクセを表示する娯楽診断です。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="返信のクセ診断｜まいにち占い箱">
+<meta property="og:description" content="8つの質問に答えると、メッセージの返し方の「速さ」と「温度」から、4つのタイプであなたの返信のクセを表示する娯楽診断です。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/henshin.html">
+<meta property="og:image" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="brand-bar" aria-label="サイト">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M3 12.5h18M12 11v3"/>
+      </svg>
+      まいにち占い箱
+    </a>
+  </nav>
+
+  <header class="site-header">
+    <div class="page-hero" data-line="henshin">
+      <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/><path d="M10.5 8.5 8 11l2.5 2.5M8 11h5.5a2.5 2.5 0 0 1 2.5 2.5"/></svg></span>
+      <div class="page-hero-text">
+        <h1 class="site-name">返信のクセ<span class="accent">診断</span></h1>
+        <p class="site-tagline">8つの質問で見る、メッセージの返し方の「速さ」と「温度」</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>診断の前に</strong><br>
+    この返信のクセ診断は、楽しむための娯楽コンテンツです。メッセージの返し方についての質問から傾向をタイプに分けて読むもので、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+  </div>
+
+  <noscript>
+    <div class="notice">この診断はブラウザの JavaScript を使って動きます。JavaScript を有効にしてご利用ください。</div>
+  </noscript>
+
+  <form id="henshin-form" novalidate></form>
+
+  <p class="error" id="henshin-error" role="alert" hidden></p>
+
+  <div class="btn-row">
+    <button type="button" class="btn" id="henshin-submit">結果を見る</button>
+  </div>
+
+  <section id="henshin-result" aria-labelledby="henshin-name" hidden>
+    <div class="result-card" id="henshin-card">
+      <div class="result-hero">
+        <p class="result-label"><span class="emblem" id="henshin-emblem" aria-hidden="true"></span>あなたの返信のクセは</p>
+        <p class="result-name" id="henshin-name"></p>
+        <p class="result-tagline" id="henshin-tagline"></p>
+        <p class="result-note" id="henshin-axes"></p>
+      </div>
+
+      <div class="result-block">
+        <h3>このタイプの傾向</h3>
+        <p id="henshin-text"></p>
+      </div>
+      <div class="result-block">
+        <h3>送るとき</h3>
+        <p id="henshin-send"></p>
+      </div>
+      <div class="result-block">
+        <h3>受け取るとき</h3>
+        <p id="henshin-receive"></p>
+      </div>
+      <div class="result-block hint">
+        <h3>ひとことヒント</h3>
+        <p id="henshin-hint"></p>
+      </div>
+      <div class="result-block">
+        <h3>ラッキー提案</h3>
+        <ul class="lucky-list" id="henshin-lucky"></ul>
+        <p class="result-note" id="henshin-lucky-note"></p>
+      </div>
+      <div class="result-block">
+        <h3>この診断で読むこと</h3>
+        <p>この診断が読むのは、あなた自身の返し方の傾向だけです。相手の気持ちや、ふたりの関係を判断するものではありません。返事の速さや長さは、その日の忙しさや場面によっても変わります。</p>
+      </div>
+      <div class="result-block about">
+        <h3>この診断について</h3>
+        <p id="henshin-about"></p>
+      </div>
+
+      <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
+    </div>
+
+    <div class="notice">
+      この返信のクセ診断は、楽しむための娯楽コンテンツです。メッセージの返し方についての質問から傾向をタイプに分けて読むもので、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="henshin-retry">もう一度診断する</button>
+      <a class="btn secondary" href="ketsueki.html">血液型タイプ診断へ</a>
+    </div>
+
+    <nav class="next-links" aria-label="つぎにどうぞ">
+      <p class="label">つぎにどうぞ</p>
+      <ul>
+        <li><a href="aisho.html">相性診断（ふたりの誕生数を掛け合わせたテーマ）</a></li>
+        <li><a href="shindan.html">性格タイプ診断（14の質問で見る道具箱8タイプ）</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <h2 class="section-title">4つのタイプ</h2>
+  <div class="shelf" id="henshin-list"></div>
+
+  <footer class="site-footer">
+    <p><a href="index.html">トップへ戻る</a>｜まいにち占い箱</p>
+    <p>娯楽として楽しむ読み物です。個別の鑑定・相談は受け付けていません。</p>
+    <p class="ai-note">このサイトはAIを使って作成・運営しています。</p>
+    <p><a href="privacy.html">プライバシーポリシー</a>｜<a href="about.html">運営者情報・お問い合わせ</a></p>
+  </footer>
+
+</div>
+<script src="henshin.js"></script>
+<script src="extras.js"></script>
+<script src="henshin-app.js"></script>
+</body>
+</html>

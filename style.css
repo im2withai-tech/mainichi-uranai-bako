@@ -385,6 +385,9 @@ a.line-card::after {
 [data-line="yume"]     { --line-color: #3e6a67; --line-wash: #eaf3f3; }
 [data-line="rune"]     { --line-color: #436385; --line-wash: #e8eef4; }
 [data-line="kakusu"]   { --line-color: #96563a; --line-wash: #f6ebe6; }
+/* 2026-12-07 追加の2ライン：新しい色は作らず、既存のタイプ色（hasami・dogubako）と既存の地（seiza・shindan）を再利用 */
+[data-line="henshin"]  { --line-color: #4f6178; --line-wash: #eaeef2; }
+[data-line="ketsueki"] { --line-color: #7a5f2c; --line-wash: #f8f2e4; }
 
 /* アイコンタイル：淡い地の正方形＋線画（自作のインライン SVG） */
 .line-icon {
@@ -1007,6 +1010,36 @@ a.line-card::after {
 [data-color="sora"]     { --type-color: #6f9cc4; }
 [data-color="fuji"]     { --type-color: #9783b5; }
 [data-color="kinari"]   { --type-color: #cbbd9f; }
+
+/* 返信のクセ診断・血液型タイプ診断（2026-12-07）のタイプ：色点（.emblem）にだけ使う。
+ * 新しい色は作らず、性格タイプ診断の8色（コントラスト比 4.5 以上）から再利用する。 */
+[data-type="sokutatsu"] { --type-color: #96563a; }
+[data-type="kaisoku"]   { --type-color: #4f6178; }
+[data-type="tegami"]    { --type-color: #8f5367; }
+[data-type="okitegami"] { --type-color: #3e6a67; }
+[data-type="a"]         { --type-color: #436385; }
+[data-type="b"]         { --type-color: #4e6a3c; }
+[data-type="o"]         { --type-color: #7a5f2c; }
+[data-type="ab"]        { --type-color: #615a86; }
+
+/* つぎにどうぞ（2026-12-07）：全ラインの結果画面の末尾（もう一度診断する の下・結果画面の </section> の直前）。
+ * デザイン第2版どおり、区切りは 1px 罫線と余白だけ。新しい色・カード・影・地・黄色は使わない。
+ * 見出しは .label（13px・字間 0.12em・--muted・太字）、リンクは本文と同じ墨色のテキストリンク。 */
+.next-links {
+  margin: var(--s4) 0 0;
+  padding: var(--s3) 0 0;
+  border-top: 1px solid var(--line);
+}
+.next-links .label { margin: 0 0 4px; }
+.next-links ul { list-style: none; margin: 0; padding: 0; }
+.next-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
 
 /* ---------- 結果の追加項目（第4次改修：観点分け・ラッキー提案・この占いについて）----------
  * 既存の .result-block を使い、増やすのは箇条の見た目と「この占いについて」の控えめな地だけ。 */

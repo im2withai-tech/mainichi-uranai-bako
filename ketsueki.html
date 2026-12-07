@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>血液型タイプ診断｜まいにち占い箱</title>
+<meta name="description" content="8つの質問に答えると、ふだんの行動のくせを、よく知られた血液型のイメージになぞらえた4つのタイプで表示する娯楽診断です。実際の血液型はたずねません。">
+<meta name="theme-color" content="#fbfaf7">
+<meta property="og:title" content="血液型タイプ診断｜まいにち占い箱">
+<meta property="og:description" content="8つの質問に答えると、ふだんの行動のくせを、よく知られた血液型のイメージになぞらえた4つのタイプで表示する娯楽診断です。実際の血液型はたずねません。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ketsueki.html">
+<meta property="og:image" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="brand-bar" aria-label="サイト">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M3 12.5h18M12 11v3"/>
+      </svg>
+      まいにち占い箱
+    </a>
+  </nav>
+
+  <header class="site-header">
+    <div class="page-hero" data-line="ketsueki">
+      <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5c2.9 3.9 5.5 7.1 5.5 10.3a5.5 5.5 0 1 1-11 0c0-3.2 2.6-6.4 5.5-10.3z"/></svg></span>
+      <div class="page-hero-text">
+        <h1 class="site-name">血液型タイプ<span class="accent">診断</span></h1>
+        <p class="site-tagline">8つの質問で見る、行動のくせの「○型タイプ」（実際の血液型はたずねません）</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>診断の前に</strong><br>
+    この血液型タイプ診断は、楽しむための娯楽コンテンツです。実際の血液型をたずねたり当てたりするものではありません。質問への答えを、よく知られた血液型のイメージになぞらえてタイプに分けて読むもので、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+  </div>
+
+  <noscript>
+    <div class="notice">この診断はブラウザの JavaScript を使って動きます。JavaScript を有効にしてご利用ください。</div>
+  </noscript>
+
+  <div class="notice">
+    <strong>この診断でわかること・わからないこと</strong><br>
+    この診断は、ふだんの行動のくせを4つのタイプに分けて楽しむ読み物です。あなたの実際の血液型をたずねたり当てたりするものではなく、血液型と性格の関係を示すものでもありません。結果が実際の血液型と違っていても、まったく問題ありません。科学的な診断ではないので、自分やまわりの人を血液型で決めつけたり、人を判断する材料にしたりはしないでください。
+  </div>
+
+  <form id="ketsueki-form" novalidate></form>
+
+  <p class="error" id="ketsueki-error" role="alert" hidden></p>
+
+  <div class="btn-row">
+    <button type="button" class="btn" id="ketsueki-submit">結果を見る</button>
+  </div>
+
+  <section id="ketsueki-result" aria-labelledby="ketsueki-name" hidden>
+    <div class="result-card" id="ketsueki-card">
+      <div class="result-hero">
+        <p class="result-label"><span class="emblem" id="ketsueki-emblem" aria-hidden="true"></span>あなたの行動のくせに近いのは</p>
+        <p class="result-name" id="ketsueki-name"></p>
+        <p class="result-tagline" id="ketsueki-tagline"></p>
+        <p class="result-note">※この結果は、あなたの実際の血液型とは関係ありません。</p>
+      </div>
+
+      <div class="result-block">
+        <h3>このタイプの傾向</h3>
+        <p id="ketsueki-text"></p>
+      </div>
+      <div class="result-block">
+        <h3>強み</h3>
+        <p id="ketsueki-strength"></p>
+      </div>
+      <div class="result-block">
+        <h3>気をつけたいこと</h3>
+        <p id="ketsueki-caution"></p>
+      </div>
+      <div class="result-block">
+        <h3>人と過ごすとき</h3>
+        <p id="ketsueki-people"></p>
+      </div>
+      <div class="result-block hint">
+        <h3>ひとことヒント</h3>
+        <p id="ketsueki-hint"></p>
+      </div>
+      <div class="result-block">
+        <h3>ラッキー提案</h3>
+        <ul class="lucky-list" id="ketsueki-lucky"></ul>
+        <p class="result-note" id="ketsueki-lucky-note"></p>
+      </div>
+      <div class="result-block">
+        <h3>この診断でわかること・わからないこと</h3>
+        <p>この診断は、ふだんの行動のくせを4つのタイプに分けて楽しむ読み物です。あなたの実際の血液型をたずねたり当てたりするものではなく、血液型と性格の関係を示すものでもありません。結果が実際の血液型と違っていても、まったく問題ありません。科学的な診断ではないので、自分やまわりの人を血液型で決めつけたり、人を判断する材料にしたりはしないでください。</p>
+        <p class="result-note">4つのタイプに、良い・悪いや上下はありません。どのタイプにも、それぞれの強みと気をつけたいことがあります。</p>
+      </div>
+      <div class="result-block about">
+        <h3>この診断について</h3>
+        <p id="ketsueki-about"></p>
+      </div>
+
+      <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
+    </div>
+
+    <div class="notice">
+      この血液型タイプ診断は、楽しむための娯楽コンテンツです。実際の血液型をたずねたり当てたりするものではありません。質問への答えを、よく知られた血液型のイメージになぞらえてタイプに分けて読むもので、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="ketsueki-retry">もう一度診断する</button>
+      <a class="btn secondary" href="henshin.html">返信のクセ診断へ</a>
+    </div>
+
+    <nav class="next-links" aria-label="つぎにどうぞ">
+      <p class="label">つぎにどうぞ</p>
+      <ul>
+        <li><a href="shindan.html">性格タイプ診断（14の質問で見る道具箱8タイプ）</a></li>
+        <li><a href="color.html">カラー診断（今の気分のテーマカラー）</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <h2 class="section-title">4つのタイプ</h2>
+  <div class="shelf" id="ketsueki-list"></div>
+  <p class="result-note list-lead">4つのタイプに、良い・悪いや上下はありません。どのタイプにも、それぞれの強みと気をつけたいことがあります。</p>
+
+  <footer class="site-footer">
+    <p><a href="index.html">トップへ戻る</a>｜まいにち占い箱</p>
+    <p>娯楽として楽しむ読み物です。個別の鑑定・相談は受け付けていません。</p>
+    <p class="ai-note">このサイトはAIを使って作成・運営しています。</p>
+    <p><a href="privacy.html">プライバシーポリシー</a>｜<a href="about.html">運営者情報・お問い合わせ</a></p>
+  </footer>
+
+</div>
+<script src="ketsueki.js"></script>
+<script src="extras.js"></script>
+<script src="ketsueki-app.js"></script>
+</body>
+</html>
