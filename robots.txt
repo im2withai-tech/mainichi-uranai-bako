@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mainichi-uranai-bako.com/sitemap.xml
