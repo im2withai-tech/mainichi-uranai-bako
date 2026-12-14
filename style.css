@@ -1,21 +1,29 @@
 /* まいにち占い箱 共通スタイル
- *  - 無彩色寄りの地＋墨色の文字。黄色は進捗バー・選択中の印・見出しの小マーカーと、主要ボタン（.btn）の面に使う。
+ *  - 配色B案「墨の箱」（2026-12-14 健選定）：入口（トップのヘッダー・サブページのブランドバー）は
+ *    墨地に金の三日月というアイコンの世界観で、本文は生成りの地＋墨色の文字のまま読みやすさを保つ。
+ *  - 金色はヘッダーの印・タグライン、進捗バー・選択中の印・見出しの小マーカー、主要ボタン（.btn）の文字に使う。
  *  - 区切りは影ではなく 1px 罫線と余白。角丸は最大 8px。余白は 8px の倍数。
  *  - スマホ表示を基準に組み、幅が広い画面では余白を足す。
  *  - タイプ別の色は data-type 属性で切り替える。
  */
 :root {
   /* 地と文字 */
-  --bg: #fbfaf7;          /* 生成り */
+  --bg: #faf6ec;          /* 生成り（B案でわずかに温かく。旧 #fbfaf7） */
   --surface: #ffffff;
   --text: #24211d;        /* 墨 */
   --text-sub: #4a453e;
   --muted: #58524a;       /* 補足・ラベル。2026-12-02 第4次改修で濃くした（旧 #6b655c＝地の上 5.53）。
-                           地 #fbfaf7 の上 7.39・白 7.72・#f0efed の上 6.72。--text-sub（9.10）より一段淡い */
+                           地 #faf6ec の上 7.15・白 7.72・#f0efed の上 6.72。--text-sub より一段淡い */
   --muted-weight: 500;    /* 補足テキストの太さ（第4次改修。細い字が薄く見える対策） */
-  --line: #e6e2da;        /* 罫線 */
-  --line-strong: #cfc9bd;
+  --line: #e6e0d2;        /* 罫線 */
+  --line-strong: #cfc6b2;
   --control: #8a8378;     /* ラジオの枠など（地の上で 3:1 以上） */
+
+  /* 墨の箱（ヘッダー帯と主要ボタン） */
+  --sumi: #17151c;        /* 墨地。アイコン（墨地に金の三日月）の地に合わせる */
+  --sumi-hover: #26222e;
+  --sumi-text: #f5efe2;   /* 墨地の上の生成り白（コントラスト比 15.8） */
+  --gold-on-sumi: #e8c97a;/* 墨地の上の金文字（コントラスト比 11.3） */
 
   /* アクセント（点でだけ使う） */
   --accent: #e8a812;
@@ -107,12 +115,16 @@ a {
   color: var(--muted);
 }
 
-/* ---------- ブランドバー（サブページ上部） ---------- */
+/* ---------- ブランドバー（サブページ上部）：墨の帯 ---------- */
 .brand-bar {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--line);
   margin: 0 0 var(--s5);
+  padding: var(--s1) 0;
+  background: var(--sumi);
+  /* .wrap の左右余白を越えて画面いっぱいに墨地を敷く（レイアウトは動かさない） */
+  box-shadow: 0 0 0 100vmax var(--sumi);
+  clip-path: inset(0 -100vmax);
 }
 
 .brand {
@@ -121,14 +133,16 @@ a {
   gap: var(--s1);
   min-height: var(--tap);
   text-decoration: none;
-  color: var(--text);
+  color: var(--sumi-text);
   font-weight: 700;
   font-size: 0.875rem;
   letter-spacing: 0.1em;
 }
 
+.brand .logo-icon { color: var(--gold-on-sumi); }
+
 @media (hover: hover) {
-  .brand:hover { color: var(--accent-ink); }
+  .brand:hover { color: var(--gold-on-sumi); }
 }
 
 /* 道具箱アイコン：小さな単色の線画（インライン SVG。色は文字色に合わせる） */
@@ -149,10 +163,19 @@ header.site-header {
   padding: 0 0 var(--s4);
 }
 
-/* トップは最上部にブランドを置くので余白を足す */
+/* トップは最上部にブランドを置く。墨地の帯（B案「墨の箱」）にして、
+ * 生成りの本文へ切り替わる「夜の箱を開ける」入口にする */
 header.site-header.is-top {
   padding-top: var(--s5);
+  margin-bottom: var(--s5);
+  background: var(--sumi);
+  box-shadow: 0 0 0 100vmax var(--sumi);
+  clip-path: inset(0 -100vmax);
 }
+
+header.site-header.is-top .site-mark { color: var(--gold-on-sumi); }
+header.site-header.is-top .site-name { color: var(--sumi-text); }
+header.site-header.is-top .site-tagline { color: var(--gold-on-sumi); }
 
 .site-mark {
   display: flex;
@@ -388,6 +411,14 @@ a.line-card::after {
 /* 2026-12-07 追加の2ライン：新しい色は作らず、既存のタイプ色（hasami・dogubako）と既存の地（seiza・shindan）を再利用 */
 [data-line="henshin"]  { --line-color: #4f6178; --line-wash: #eaeef2; }
 [data-line="ketsueki"] { --line-color: #7a5f2c; --line-wash: #f8f2e4; }
+/* 2026-12-14 追加（タロット1枚引き）：新しい色は作らず、既存の九星気学の組（線画色・地）をそのまま再利用 */
+[data-line="tarot"]    { --line-color: #615a86; --line-wash: #ecebf2; }
+
+/* トップの診断ライン：探し方別の3カテゴリの見出し（2026-12-14 a-20261214）。
+ * 文字の見た目は既存の .label（13px・字間 0.12em・--muted・太字）のまま。ここでは余白だけを決める。
+ * 新しい色・影・地・罫線・装飾は足さない。 */
+.line-group-title { margin: var(--s3) 0 var(--s1); }
+.section-title + .line-group-title { margin-top: 0; }
 
 /* アイコンタイル：淡い地の正方形＋線画（自作のインライン SVG） */
 .line-icon {
@@ -678,10 +709,10 @@ a.line-card::after {
   min-height: 52px;
   min-width: 220px;
   padding: 12px 32px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--sumi);
   border-radius: var(--radius);
-  background: var(--accent);   /* 主要CTAだけの例外（冒頭の方針コメント参照） */
-  color: var(--text);          /* 墨 on #e8a812 = 7.66:1 */
+  background: var(--sumi);     /* 主要CTAは墨地に金文字（B案。冒頭の方針コメント参照） */
+  color: var(--gold-on-sumi);  /* #e8c97a on #17151c = 11.3:1 */
   font: inherit;
   font-size: 1rem;
   font-weight: 700;
@@ -694,7 +725,7 @@ a.line-card::after {
 }
 
 @media (hover: hover) {
-  .btn:hover { background: #d99d06; border-color: #d99d06; }  /* 墨 on #d99d06 = 6.70:1 */
+  .btn:hover { background: var(--sumi-hover); border-color: var(--sumi-hover); }  /* 金文字 on #26222e = 9.7:1 */
 }
 
 .btn:active { transform: translateY(1px); }
