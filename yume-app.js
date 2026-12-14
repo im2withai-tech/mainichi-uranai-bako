@@ -1,7 +1,9 @@
 /* まいにち占い箱 夢占い辞典ページの画面制御
- * yume.js（MAINICHI_YUME）と extras.js（第1文の強調・ラッキー注記）に依存する。
+ * yume.js（MAINICHI_YUME）と extras.js（本文の折りたたみ・ラッキー注記）に依存する。
  * 入力された言葉は画面の中で絞り込みに使うだけで、保存・送信しない。
  * 初期表示は先頭 INITIAL_LIMIT 件だけにし、残りはボタンで開く（2026-12-14 読みやすさ）。
+ * 各カードは説明の第1文だけを初期表示し、残り・もうひとつの楽しみ方・
+ * ラッキー提案は「もっと読む」に畳む（2026-12-14 v2。文は一字も変えない）。
  * 検索したときは、見つかった件をすべて表示する。
  */
 (function () {
@@ -36,21 +38,30 @@
       name.appendChild(yomi);
       var desc = document.createElement('p');
       desc.className = 'line-desc';
-      extras.setLeadText(desc, e.text);
+      var parts = extras.splitFirstSentence(e.text);
+      desc.textContent = parts.lead || parts.rest;
       card.appendChild(name);
       card.appendChild(desc);
-      // 第4次改修：もうひとつの楽しみ方・ラッキー提案（表示のみ）
+      // 説明の残り・もうひとつの楽しみ方・ラッキー提案は1つの「もっと読む」に畳む
+      var details = extras.moreDetails(document);
+      if (parts.lead) {
+        var rest = document.createElement('p');
+        rest.className = 'line-more';
+        rest.textContent = parts.rest;
+        details.appendChild(rest);
+      }
       var more = document.createElement('p');
       more.className = 'line-more';
       more.textContent = e.more;
-      card.appendChild(more);
+      details.appendChild(more);
       (e.lucky || []).forEach(function (it) {
         var lk = document.createElement('p');
         lk.className = 'line-more';
         lk.appendChild(extras.kindLabel(it.kind, document));
         lk.appendChild(document.createTextNode(it.text));
-        card.appendChild(lk);
+        details.appendChild(lk);
       });
+      card.appendChild(details);
       listEl.appendChild(card);
     });
     countEl.textContent = filtered

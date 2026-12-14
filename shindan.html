@@ -69,41 +69,31 @@
         <p class="result-tagline" id="result-main-tagline"></p>
       </div>
 
-      <nav class="result-quick" aria-label="結果のすぐ下の導線">
-        <div class="result-quick-row">
-          <button type="button" class="btn secondary small" id="copy-btn">結果をコピー</button>
-          <span class="quick-label">つぎに</span>
-          <a class="quick-link" href="henshin.html">返信のクセ診断</a>
-          <a class="quick-link" href="aisho.html">相性診断</a>
-        </div>
-        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-        <textarea class="copy-fallback" id="copy-fallback" readonly hidden aria-label="コピー用の結果テキスト"></textarea>
-      </nav>
 
       <div class="result-block hint">
         <h3>ひとことヒント</h3>
-        <p id="result-hint"></p>
+        <div class="result-text" id="result-hint"></div>
       </div>
 
       <div class="result-block">
         <h3>得意なこと</h3>
-        <p id="result-strengths"></p>
+        <div class="result-text" id="result-strengths"></div>
       </div>
       <div class="result-block">
         <h3>人間関係では</h3>
-        <p id="result-relations"></p>
+        <div class="result-text" id="result-relations"></div>
       </div>
       <div class="result-block">
         <h3>仕事・勉強では</h3>
-        <p id="result-work"></p>
+        <div class="result-text" id="result-work"></div>
       </div>
       <div class="result-block">
         <h3>つまずきやすい場面</h3>
-        <p id="result-pitfalls"></p>
+        <div class="result-text" id="result-pitfalls"></div>
       </div>
       <div class="result-block">
         <h3>ラッキー提案</h3>
-        <ul class="lucky-list" id="result-lucky"></ul>
+        <div class="lucky-list" id="result-lucky"></div>
       </div>
 
       <p class="close-note" id="result-close" hidden>
@@ -111,7 +101,7 @@
       </p>
 
       <details class="result-details">
-        <summary>詳しく知りたい人へ（この診断について・ラッキー提案の注記）</summary>
+        <summary>この診断について・注記</summary>
         <div class="result-details-body">
           <div class="result-block about">
             <h3>この診断について</h3>
@@ -130,7 +120,7 @@
       <div class="sub-body">
         <p class="result-label"><span class="emblem" id="result-sub-emblem" aria-hidden="true"></span>もう一つの顔（サブタイプ）</p>
         <p class="result-name" id="result-sub-name"></p>
-        <p id="result-sub-comment"></p>
+        <div class="result-text" id="result-sub-comment"></div>
       </div>
     </div>
 
@@ -142,11 +132,18 @@
       <button type="button" class="btn secondary" id="retry-btn">もう一度診断する</button>
     </div>
 
-    <nav class="next-links" aria-label="つぎにどうぞ">
-      <p class="label">つぎにどうぞ</p>
+
+    <div class="result-copy">
+      <button type="button" class="copy-text-btn" id="copy-btn">結果をコピー</button>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      <textarea class="copy-fallback" id="copy-fallback" readonly hidden aria-label="コピー用の結果テキスト"></textarea>
+    </div>
+
+    <nav class="next-links" aria-label="ほかの占いもやってみる">
+      <p class="label">ほかの占いもやってみる</p>
       <ul>
-        <li><a href="henshin.html">返信のクセ診断（返し方の「速さ」と「温度」の4タイプ）</a></li>
-        <li><a href="aisho.html">相性診断（ふたりの誕生数を掛け合わせたテーマ）</a></li>
+        <li><a href="henshin.html">返信のクセ診断</a></li>
+        <li><a href="aisho.html">相性診断</a></li>
       </ul>
     </nav>
   </section>

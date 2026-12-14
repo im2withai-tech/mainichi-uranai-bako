@@ -805,8 +805,8 @@ a.line-card::after {
 }
 
 .result-hero {
-  padding: 0 0 var(--s4);
-  margin: 0 0 var(--s4);
+  padding: 0 0 var(--s3);
+  margin: 0 0 var(--s3);
   border-bottom: 1px solid var(--line);
 }
 
@@ -855,7 +855,7 @@ a.line-card::after {
   line-height: 1.8;
 }
 
-.result-block { margin: 0 0 var(--s4); }
+.result-block { margin: 0 0 28px; }
 
 .result-block h3 { margin: 0 0 var(--s1); }
 
@@ -892,13 +892,13 @@ p { margin: 0; }
 
 /* ひとことヒント：枠で囲まず、左罫線＋インデントの引用形式 */
 .result-block.hint {
-  padding: 4px 0 4px 20px;
-  border-left: 2px solid var(--accent);
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--line-strong);
 }
 
 .result-block.hint p {
-  font-size: 1.0625rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1.85;
 }
 
@@ -1158,35 +1158,32 @@ p { margin: 0; }
   padding: var(--s3) 0 0;
   border-top: 1px solid var(--line);
 }
-.next-links .label { margin: 0 0 4px; }
-.next-links ul { list-style: none; margin: 0; padding: 0; }
+.next-links .label { margin: 0 0 var(--s1); }
+.next-links ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .next-links a {
   display: inline-flex;
   align-items: center;
-  min-height: var(--tap);
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
   color: var(--text);
   font-size: 0.9375rem;
-  line-height: 1.6;
+  line-height: 1.5;
+  text-decoration: none;
 }
 
 /* ---------- 結果の追加項目（第4次改修：観点分け・ラッキー提案・この占いについて）----------
  * 既存の .result-block を使い、増やすのは箇条の見た目と「この占いについて」の控えめな地だけ。 */
-.lucky-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+.lucky-list { margin: 0; }
 
-.lucky-list li + li { margin-top: var(--s1); }
-
-/* 種類名（「ラッキーフード：」等）は独立した行に置き、その下に提案の本文を続ける */
+/* 種類名（「ラッキーフード：」等）は折りたたみ内の全文でだけ使う。金色にはしない */
 .lucky-kind {
-  display: block;
-  margin: 0 0 2px;
+  margin: 0 4px 0 0;
   font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent-ink); /* 白・地の上で 4.5 以上（既存の文字用の濃い金色） */
+  letter-spacing: 0.04em;
+  color: var(--muted);
 }
 
 .result-block .result-note { margin-top: var(--s1); }
@@ -1404,71 +1401,90 @@ header.site-header.is-top .site-tagline {
 #tarot-result .result-label { justify-content: center; }
 #tarot-result .number-emblem { font-size: 3.5rem; }
 
-/* ---------- 結果画面の読みやすさ（2026-12-14 全ライン共通） ----------
- * 核（タイプ名・tagline・ヒント）を1画面で掴める声量にし、固定説明は
- * details（.result-details）に畳む。免責 notice・相談窓口は畳まない。
- * 色は既存の金（--accent-ink）だけを使い、新しい色は足さない。 */
+/* ---------- 結果画面の作り直し v2（2026-12-14 全ライン共通） ----------
+ * 健の指摘「文字が多くないか、見た目がキモい」「つぎに が結果直下にあるのが違和感」
+ * への対応。第1文の太字・金色強調とヒーロー直下の導線は廃止。
+ * 各セクションは第1文だけを初期表示し、残りは details.result-more（もっと読む）に畳む。
+ * 強調はタイプ名（金色）だけに絞り、見出し・tagline・summary は控えめな色にする。
+ * ほかの占いへの導線は最下部（「ほかの占いもやってみる」）だけ。
+ * 免責 notice・相談窓口は畳まない（小さめの文字で最下部寄りに置く）。 */
 
-/* 核：タイプ名と tagline は太字・金色。本文との声量差をはっきりさせる */
+/* タイプ名だけ金色。tagline・テーマ行は本文寄りの色で太字にしない */
 .result-hero .result-name { color: var(--accent-ink); font-weight: 800; }
 .result-tagline {
-  color: var(--accent-ink);
-  font-weight: 700;
-  font-size: 1.125rem;
+  color: var(--text-sub);
+  font-weight: 400;
+  font-size: 1rem;
   line-height: 1.75;
 }
-/* タロット・今日の一枚の「テーマ：…」も tagline と同じ声量にする */
-.result-hero .calc-steps.result-tagline { color: var(--accent-ink); font-weight: 700; font-size: 1.125rem; }
+.result-hero .calc-steps.result-tagline { color: var(--text-sub); font-weight: 400; font-size: 1rem; }
 
-/* 要点段落の第1文（extras.js setLeadText が <strong class="lead-strong"> にする） */
-.lead-strong { color: var(--accent-ink); font-weight: 700; }
-.result-block p { line-height: 1.85; }
-.result-block h3 { color: var(--accent-ink); }
+/* 本文：通常の太さ・色。見出しは小さく控えめ（金色にしない） */
+.result-block p,
+.result-text { line-height: 1.85; }
+.result-block h3 { color: var(--muted); font-size: 0.8125rem; margin: 0 0 6px; }
+.result-lead { margin: 0; }
+.result-rest { margin: var(--s1) 0 0; color: var(--text-sub); }
 
-/* ヒーロー直下の導線：結果コピー＋次ライン（最下部の「つぎにどうぞ」も残す） */
-.result-quick {
-  margin: 0 0 var(--s4);
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-.result-quick-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.quick-label {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-}
-.quick-link {
+/* 「もっと読む」：本文の続きを開く小さなテキストボタン風 summary */
+.result-more { margin: 2px 0 0; }
+.result-more > summary {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 6px 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--text);
-  text-decoration: none;
-  font-size: 0.9375rem;
+  min-height: 36px;
+  padding: 2px 0;
+  cursor: pointer;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.8125rem;
   font-weight: 700;
-  line-height: 1.4;
+  letter-spacing: 0.06em;
 }
-@media (hover: hover) {
-  .quick-link:hover { border-color: var(--accent); color: var(--accent-ink); }
+.result-more > summary::-webkit-details-marker { display: none; }
+.result-more > summary::after { content: "＋"; margin-left: 6px; font-weight: 400; }
+.result-more[open] > summary::after { content: "−"; }
+.result-more > summary:focus-visible {
+  outline: 2px solid var(--gold-on-sumi);
+  outline-offset: 3px;
 }
-.result-quick .btn.small { min-height: 44px; padding: 6px 18px; }
-.result-quick .copy-status { min-height: 0; margin-top: var(--s1); }
-.result-quick .copy-status:empty { display: none; }
-.result-quick .copy-fallback { margin-top: var(--s1); }
+
+/* ラッキー提案：初期表示は1〜2行の圧縮表示。全文は「もっと読む」の中 */
+.lucky-compact { margin: 0; font-size: 0.9375rem; line-height: 1.8; color: var(--text-sub); }
+.lucky-line { display: block; }
+.lucky-full { margin: var(--s1) 0 0; padding: 0; list-style: none; color: var(--text-sub); font-size: 0.9375rem; line-height: 1.8; }
+.lucky-full li + li { margin-top: var(--s1); }
+
+/* 結果コピー：最下部（ほかの占いへの導線の直前）に小さなテキストボタンで置く */
+.result-copy { margin: var(--s3) 0 0; }
+.copy-text-btn {
+  min-height: 44px;
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.result-copy .copy-status { min-height: 0; margin-top: var(--s1); }
+.result-copy .copy-status:empty { display: none; }
+.result-copy .copy-fallback { margin-top: var(--s1); }
+
+/* 結果画面の免責 notice：畳まないが、本文より小さく静かに置く */
+.result-card ~ .notice,
+.sub-card ~ .notice {
+  margin: 0 0 var(--s4);
+  font-size: 0.75rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
 
 /* 固定説明の折りたたみ：JS なしでも開ける details。summary は指で押せる高さにする */
 .result-details {
-  margin: 0 0 var(--s4);
+  margin: 0 0 var(--s3);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -1481,17 +1497,17 @@ header.site-header.is-top .site-tagline {
   padding: var(--s1) 2px;
   cursor: pointer;
   list-style: none;
-  color: var(--accent-ink);
+  color: var(--text-sub);
   font-weight: 700;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 .result-details > summary::-webkit-details-marker { display: none; }
 .result-details > summary::after {
   content: "＋";
   flex: none;
-  font-weight: 700;
-  color: var(--accent-ink);
+  font-weight: 400;
+  color: var(--muted);
 }
 .result-details[open] > summary::after { content: "−"; }
 .result-details > summary:focus-visible {
@@ -1506,3 +1522,77 @@ header.site-header.is-top .site-tagline {
 
 /* 夢占い辞典：初期表示は先頭だけにし、残りはボタンで開く */
 .yume-more-row { margin: var(--s3) 0 0; text-align: center; }
+
+/* ---------- 結果画面 v3（2026-12-14）：控えめな色による視線誘導 ----------
+ * 健の評価「いいとは思う。文字に色つけてもう少し視線誘導が追加されたらいい感じかも」。
+ * 金色（#d4af37 系）の置き場所を限定する：見出しの小さな菱形、結果名の下の短い金線、
+ * 本文キーワード数語（span.kw、1セクション1か所）、ラッキー提案の種類名ラベル、
+ * 「もっと読む」の文字と開閉記号、サブタイプ名。本文量・折りたたみ・導線位置は v2 のまま。
+ * 前版（干支で金色215字）のような金色過多に戻さない。 */
+
+/* セクション見出し：文字色は muted のまま、左に金の菱形だけを置く */
+.result-block h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.result-block h3::before {
+  content: "";
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+/* 結果ラベル（「あなたの干支は」等）：左に短い金線 */
+.result-label::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* 結果名：金色のまま、下に短い金線を添えて視線の起点にする */
+.result-hero .result-name { text-shadow: 0 2px 16px rgba(232, 201, 106, 0.28); }
+.result-hero .result-name::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  margin-top: 10px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--accent), rgba(212, 175, 55, 0.15));
+}
+#tarot-result .result-hero .result-name::after {
+  margin-inline: auto;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.15), var(--accent), rgba(212, 175, 55, 0.15));
+}
+
+/* サブタイプ名も結果名として金色に（本文は通常色のまま） */
+.sub-card .result-name { color: var(--accent-ink); }
+
+/* 本文キーワード：色だけ（太字は最小限の600）。1セクション1か所・数語のみ */
+.kw {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* ラッキー提案の種類名ラベル（圧縮表示・全文とも） */
+.lucky-kind { color: var(--accent-ink); }
+
+/* 「もっと読む」：開ける場所だと分かるよう、文字と＋／−を控えめな金色に */
+.result-more > summary { color: #d9bd6a; }
+.result-more > summary::after { color: var(--accent-ink); }
+
+/* 固定説明の開閉記号だけ金色に（見出し文字は text-sub のまま） */
+.result-details > summary::after { color: var(--accent-ink); }
+
+/* ひとことヒント：左罫線を金色に強める */
+.result-block.hint { border-left-color: var(--accent); }
+
+@media (hover: hover) {
+  .copy-text-btn:hover { color: var(--accent-ink); }
+}
