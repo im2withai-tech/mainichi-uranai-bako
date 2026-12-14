@@ -126,6 +126,11 @@
       'ketsueki-lucky-note': extras.LUCKY_NOTE,
       'ketsueki-about': ketsueki.ABOUT
     });
+    extras.setLeadText(document.getElementById('ketsueki-text'), t.text);
+    extras.setLeadText(document.getElementById('ketsueki-strength'), t.strength);
+    extras.setLeadText(document.getElementById('ketsueki-caution'), t.caution);
+    extras.setLeadText(document.getElementById('ketsueki-people'), t.people);
+    extras.setLeadText(document.getElementById('ketsueki-hint'), t.hint);
     extras.fillLucky(document.getElementById('ketsueki-lucky'), t.lucky);
 
     resultEl.hidden = false;

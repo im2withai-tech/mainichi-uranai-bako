@@ -53,9 +53,20 @@
         <p class="result-label">今日のタロット<span id="tarot-date"></span></p>
         <span class="number-emblem" id="tarot-no" aria-hidden="true"></span>
         <p class="result-name" id="tarot-name"></p>
-        <p class="calc-steps" id="tarot-theme"></p>
+        <p class="calc-steps result-tagline" id="tarot-theme"></p>
         <p class="result-note" id="tarot-name-note" hidden></p>
       </div>
+
+      <nav class="result-quick" aria-label="結果のすぐ下の導線">
+        <div class="result-quick-row">
+          <button type="button" class="btn secondary small" id="tarot-copy-btn">結果をコピー</button>
+          <span class="quick-label">つぎに</span>
+          <a class="quick-link" href="yume.html">夢占い辞典</a>
+          <a class="quick-link" href="seiza.html">星座占い</a>
+        </div>
+        <p class="copy-status" id="tarot-copy-status" role="status" aria-live="polite"></p>
+        <textarea class="copy-fallback" id="tarot-copy-fallback" readonly hidden aria-label="コピー用の結果テキスト"></textarea>
+      </nav>
 
       <div class="result-block hint">
         <h3>カードからのひとこと</h3>
@@ -69,12 +80,18 @@
         <h3>気にかけておくとよいこと</h3>
         <p id="tarot-care"></p>
       </div>
-      <p class="result-note" id="tarot-how"></p>
-      <div class="result-block about">
-        <h3>タロット1枚引きについて</h3>
-        <p id="tarot-about"></p>
-        <p id="tarot-diff"></p>
-      </div>
+
+      <details class="result-details">
+        <summary>詳しく知りたい人へ（カードの決め方・この占いについて）</summary>
+        <div class="result-details-body">
+          <p class="result-note" id="tarot-how"></p>
+          <div class="result-block about">
+            <h3>タロット1枚引きについて</h3>
+            <p id="tarot-about"></p>
+            <p id="tarot-diff"></p>
+          </div>
+        </div>
+      </details>
 
       <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
     </div>
@@ -113,6 +130,8 @@
 </div>
 <script src="daily.js"></script>
 <script src="tarot.js"></script>
+<script src="share.js"></script>
+<script src="extras.js"></script>
 <script src="tarot-app.js"></script>
 </body>
 </html>

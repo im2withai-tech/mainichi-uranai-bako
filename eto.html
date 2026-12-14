@@ -66,6 +66,14 @@
         <p class="calc-steps" id="eto-year"></p>
       </div>
 
+      <nav class="result-quick" aria-label="結果のすぐ下の導線">
+        <div class="result-quick-row">
+          <span class="quick-label">つぎに</span>
+          <a class="quick-link" href="seiza.html">星座占い</a>
+          <a class="quick-link" href="kakusu.html">名前の画数占い</a>
+        </div>
+      </nav>
+
       <div class="result-block">
         <h3>性格の傾向</h3>
         <p id="eto-text"></p>
@@ -81,7 +89,6 @@
       <div class="result-block">
         <h3>ラッキー提案</h3>
         <ul class="lucky-list" id="eto-lucky"></ul>
-        <p class="result-note" id="eto-lucky-note"></p>
       </div>
       <div class="result-block hint">
         <h3><span id="eto-current-year"></span>年のテーマ</h3>
@@ -91,11 +98,18 @@
         <h3>はじめの一歩</h3>
         <p id="eto-year-step"></p>
       </div>
-      <p class="result-note" id="eto-theme-note"></p>
-      <div class="result-block about">
-        <h3>この占いについて</h3>
-        <p id="eto-about"></p>
-      </div>
+
+      <details class="result-details">
+        <summary>詳しく知りたい人へ（今年のテーマについて・この占いについて・ラッキー提案の注記）</summary>
+        <div class="result-details-body">
+          <p class="result-note" id="eto-theme-note"></p>
+          <div class="result-block about">
+            <h3>この占いについて</h3>
+            <p id="eto-about"></p>
+          </div>
+          <p class="result-note" id="eto-lucky-note"></p>
+        </div>
+      </details>
 
       <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
     </div>

@@ -17,11 +17,11 @@
     document.getElementById('rune-mark').textContent = card.mark;
     document.getElementById('rune-name').textContent = card.name;
     document.getElementById('rune-theme').textContent = 'テーマ：' + card.theme;
-    document.getElementById('rune-text').textContent = card.text;
+    extras.setLeadText(document.getElementById('rune-text'), card.text);
     document.getElementById('rune-note').textContent = rune.NOTE;
     // 第4次改修：過ごし方・気にかけること・ラッキー提案・決め方・このカードについて（表示のみ）
-    document.getElementById('rune-scene').textContent = card.scene;
-    document.getElementById('rune-care').textContent = card.care;
+    extras.setLeadText(document.getElementById('rune-scene'), card.scene);
+    extras.setLeadText(document.getElementById('rune-care'), card.care);
     extras.fillLucky(document.getElementById('rune-lucky'), card.lucky);
     document.getElementById('rune-lucky-note').textContent = extras.LUCKY_NOTE;
     document.getElementById('rune-how').textContent = '※' + rune.HOW_NOTE;

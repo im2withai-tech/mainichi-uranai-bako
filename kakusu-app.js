@@ -45,11 +45,11 @@
       '画数：' + r.parts.map(function (p) { return p.ch + p.strokes; }).join('・');
     document.getElementById('kakusu-steps').textContent = '計算：' + r.steps.join(' → ');
     document.getElementById('kakusu-master').hidden = !r.master;
-    document.getElementById('kakusu-text').textContent = res.text;
-    document.getElementById('kakusu-hint').textContent = res.hint;
+    extras.setLeadText(document.getElementById('kakusu-text'), res.text);
+    extras.setLeadText(document.getElementById('kakusu-hint'), res.hint);
     // 第4次改修：観点分け・ラッキー提案・この占いについて（表示のみ）
-    document.getElementById('kakusu-people').textContent = res.people;
-    document.getElementById('kakusu-daily').textContent = res.daily;
+    extras.setLeadText(document.getElementById('kakusu-people'), res.people);
+    extras.setLeadText(document.getElementById('kakusu-daily'), res.daily);
     extras.fillLucky(document.getElementById('kakusu-lucky'), res.lucky);
     document.getElementById('kakusu-lucky-note').textContent = extras.LUCKY_NOTE;
     document.getElementById('kakusu-about').textContent = kakusu.ABOUT;

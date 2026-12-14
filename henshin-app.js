@@ -126,6 +126,10 @@
       'henshin-lucky-note': extras.LUCKY_NOTE,
       'henshin-about': henshin.ABOUT
     });
+    extras.setLeadText(document.getElementById('henshin-text'), t.text);
+    extras.setLeadText(document.getElementById('henshin-send'), t.send);
+    extras.setLeadText(document.getElementById('henshin-receive'), t.receive);
+    extras.setLeadText(document.getElementById('henshin-hint'), t.hint);
     extras.fillLucky(document.getElementById('henshin-lucky'), t.lucky);
 
     resultEl.hidden = false;

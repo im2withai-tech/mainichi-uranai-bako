@@ -65,11 +65,11 @@
       ? '2月4日より前の生まれなので、立春区切りのルールで前の年（' + r.calcYear + '年）として計算しています。'
       : '';
     shiftEl.hidden = !r.shifted;
-    document.getElementById('kyusei-text').textContent = r.info.text;
-    document.getElementById('kyusei-hint').textContent = r.info.hint;
+    extras.setLeadText(document.getElementById('kyusei-text'), r.info.text);
+    extras.setLeadText(document.getElementById('kyusei-hint'), r.info.hint);
     // 第4次改修：観点分け・ラッキー提案・この占いについて（表示のみ）
-    document.getElementById('kyusei-relations').textContent = r.info.relations;
-    document.getElementById('kyusei-work').textContent = r.info.work;
+    extras.setLeadText(document.getElementById('kyusei-relations'), r.info.relations);
+    extras.setLeadText(document.getElementById('kyusei-work'), r.info.work);
     extras.fillLucky(document.getElementById('kyusei-lucky'), r.info.lucky);
     document.getElementById('kyusei-lucky-note').textContent = extras.LUCKY_NOTE;
     document.getElementById('kyusei-about').textContent = kyusei.ABOUT;

@@ -1403,3 +1403,106 @@ header.site-header.is-top .site-tagline {
 }
 #tarot-result .result-label { justify-content: center; }
 #tarot-result .number-emblem { font-size: 3.5rem; }
+
+/* ---------- 結果画面の読みやすさ（2026-12-14 全ライン共通） ----------
+ * 核（タイプ名・tagline・ヒント）を1画面で掴める声量にし、固定説明は
+ * details（.result-details）に畳む。免責 notice・相談窓口は畳まない。
+ * 色は既存の金（--accent-ink）だけを使い、新しい色は足さない。 */
+
+/* 核：タイプ名と tagline は太字・金色。本文との声量差をはっきりさせる */
+.result-hero .result-name { color: var(--accent-ink); font-weight: 800; }
+.result-tagline {
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+/* タロット・今日の一枚の「テーマ：…」も tagline と同じ声量にする */
+.result-hero .calc-steps.result-tagline { color: var(--accent-ink); font-weight: 700; font-size: 1.125rem; }
+
+/* 要点段落の第1文（extras.js setLeadText が <strong class="lead-strong"> にする） */
+.lead-strong { color: var(--accent-ink); font-weight: 700; }
+.result-block p { line-height: 1.85; }
+.result-block h3 { color: var(--accent-ink); }
+
+/* ヒーロー直下の導線：結果コピー＋次ライン（最下部の「つぎにどうぞ」も残す） */
+.result-quick {
+  margin: 0 0 var(--s4);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.result-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.quick-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.quick-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+@media (hover: hover) {
+  .quick-link:hover { border-color: var(--accent); color: var(--accent-ink); }
+}
+.result-quick .btn.small { min-height: 44px; padding: 6px 18px; }
+.result-quick .copy-status { min-height: 0; margin-top: var(--s1); }
+.result-quick .copy-status:empty { display: none; }
+.result-quick .copy-fallback { margin-top: var(--s1); }
+
+/* 固定説明の折りたたみ：JS なしでも開ける details。summary は指で押せる高さにする */
+.result-details {
+  margin: 0 0 var(--s4);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.result-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-height: var(--tap);
+  padding: var(--s1) 2px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.result-details > summary::-webkit-details-marker { display: none; }
+.result-details > summary::after {
+  content: "＋";
+  flex: none;
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+.result-details[open] > summary::after { content: "−"; }
+.result-details > summary:focus-visible {
+  outline: 2px solid var(--gold-on-sumi);
+  outline-offset: 3px;
+}
+.result-details-body { padding: 0 2px var(--s3); }
+.result-details-body .result-block { margin: 0 0 var(--s3); }
+.result-details-body .result-block:last-child { margin-bottom: 0; }
+.result-details-body .result-note { margin-top: var(--s2); }
+.result-details-body .calc-steps { margin-top: var(--s1); }
+
+/* 夢占い辞典：初期表示は先頭だけにし、残りはボタンで開く */
+.yume-more-row { margin: var(--s3) 0 0; text-align: center; }

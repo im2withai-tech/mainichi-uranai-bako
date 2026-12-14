@@ -59,17 +59,17 @@
     document.getElementById('eto-kanji').textContent = r.eto.kanji;
     document.getElementById('eto-name').textContent = r.eto.kanji + '（' + r.eto.yomi + '）';
     document.getElementById('eto-year').textContent = r.year + '年生まれ（1月1日区切りの暦年で判定）';
-    document.getElementById('eto-text').textContent = r.eto.text;
+    extras.setLeadText(document.getElementById('eto-text'), r.eto.text);
     document.getElementById('eto-current-year').textContent = String(r.currentYear);
-    document.getElementById('eto-year-theme').textContent = r.yearTheme;
+    extras.setLeadText(document.getElementById('eto-year-theme'), r.yearTheme);
     document.getElementById('eto-theme-note').textContent = eto.THEME_NOTE;
     // 第4次改修：観点分け・ラッキー提案・はじめの一歩・この占いについて（表示のみ。
     // はじめの一歩は、既存の yearThemeIndex が選んだ番号の YEAR_STEPS を出すだけ）
-    document.getElementById('eto-relations').textContent = r.eto.relations;
-    document.getElementById('eto-work').textContent = r.eto.work;
+    extras.setLeadText(document.getElementById('eto-relations'), r.eto.relations);
+    extras.setLeadText(document.getElementById('eto-work'), r.eto.work);
     extras.fillLucky(document.getElementById('eto-lucky'), r.eto.lucky);
     document.getElementById('eto-lucky-note').textContent = extras.LUCKY_NOTE;
-    document.getElementById('eto-year-step').textContent = eto.YEAR_STEPS[eto.yearThemeIndex(r.currentYear, r.index)];
+    extras.setLeadText(document.getElementById('eto-year-step'), eto.YEAR_STEPS[eto.yearThemeIndex(r.currentYear, r.index)]);
     document.getElementById('eto-about').textContent = eto.ABOUT;
 
     resultEl.hidden = false;

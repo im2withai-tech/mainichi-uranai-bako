@@ -53,8 +53,16 @@
         <p class="result-label">今日の一枚<span id="rune-date"></span></p>
         <span class="number-emblem" id="rune-mark" aria-hidden="true"></span>
         <p class="result-name" id="rune-name"></p>
-        <p class="calc-steps" id="rune-theme"></p>
+        <p class="calc-steps result-tagline" id="rune-theme"></p>
       </div>
+
+      <nav class="result-quick" aria-label="結果のすぐ下の導線">
+        <div class="result-quick-row">
+          <span class="quick-label">つぎに</span>
+          <a class="quick-link" href="seitan.html">誕生日運勢</a>
+          <a class="quick-link" href="shindan.html">性格タイプ診断</a>
+        </div>
+      </nav>
 
       <div class="result-block hint">
         <h3>カードからのひとこと</h3>
@@ -71,14 +79,20 @@
       <div class="result-block">
         <h3>今日のラッキー提案</h3>
         <ul class="lucky-list" id="rune-lucky"></ul>
-        <p class="result-note" id="rune-lucky-note"></p>
       </div>
-      <p class="result-note" id="rune-how"></p>
-      <p class="result-note" id="rune-note"></p>
-      <div class="result-block about">
-        <h3>このカードについて</h3>
-        <p id="rune-about"></p>
-      </div>
+
+      <details class="result-details">
+        <summary>詳しく知りたい人へ（カードの決め方・このカードについて・ラッキー提案の注記）</summary>
+        <div class="result-details-body">
+          <p class="result-note" id="rune-how"></p>
+          <p class="result-note" id="rune-note"></p>
+          <div class="result-block about">
+            <h3>このカードについて</h3>
+            <p id="rune-about"></p>
+          </div>
+          <p class="result-note" id="rune-lucky-note"></p>
+        </div>
+      </details>
 
       <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
     </div>

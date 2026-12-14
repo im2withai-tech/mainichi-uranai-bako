@@ -116,11 +116,11 @@
     document.getElementById('color-emblem').textContent = c.name;
     document.getElementById('color-name').textContent = c.name;
     document.getElementById('color-tagline').textContent = c.tagline;
-    document.getElementById('color-text').textContent = c.text;
-    document.getElementById('color-hint').textContent = c.hint;
+    extras.setLeadText(document.getElementById('color-text'), c.text);
+    extras.setLeadText(document.getElementById('color-hint'), c.hint);
     // 第4次改修：観点分け・ラッキー提案・この診断について（表示のみ）
-    document.getElementById('color-people').textContent = c.people;
-    document.getElementById('color-alone').textContent = c.alone;
+    extras.setLeadText(document.getElementById('color-people'), c.people);
+    extras.setLeadText(document.getElementById('color-alone'), c.alone);
     extras.fillLucky(document.getElementById('color-lucky'), c.lucky);
     document.getElementById('color-lucky-note').textContent = extras.LUCKY_NOTE;
     document.getElementById('color-about').textContent = color.ABOUT;

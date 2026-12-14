@@ -61,9 +61,25 @@
   <section id="yume-result" aria-labelledby="yume-count">
     <div class="result-card">
       <p class="result-label" id="yume-count"></p>
-      <p class="result-note list-lead" id="yume-lucky-note"></p>
+      <nav class="result-quick" aria-label="結果のすぐ下の導線">
+        <div class="result-quick-row">
+          <span class="quick-label">つぎに</span>
+          <a class="quick-link" href="color.html">カラー診断</a>
+          <a class="quick-link" href="seiza.html">星座占い</a>
+        </div>
+      </nav>
       <p class="close-note" id="yume-empty" hidden>見つかりませんでした。「そら」「うみ」「ねこ」のような短い言葉や、ひらがなで探してみてください（例：「空飛ぶ」なら「そら」）。空欄にすると、すべてのキーワードを表示します。夢のことで気持ちがつらいときは、ページ上の相談窓口もご利用ください。</p>
       <div class="line-list" id="yume-list"></div>
+      <div class="yume-more-row">
+        <button type="button" class="btn secondary small" id="yume-more-btn">すべてのキーワードを見る</button>
+      </div>
+
+      <details class="result-details">
+        <summary>詳しく知りたい人へ（ラッキー提案の注記）</summary>
+        <div class="result-details-body">
+          <p class="result-note" id="yume-lucky-note"></p>
+        </div>
+      </details>
 
       <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
     </div>

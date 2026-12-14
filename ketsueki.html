@@ -69,6 +69,19 @@
         <p class="result-note">※この結果は、あなたの実際の血液型とは関係ありません。</p>
       </div>
 
+      <nav class="result-quick" aria-label="結果のすぐ下の導線">
+        <div class="result-quick-row">
+          <span class="quick-label">つぎに</span>
+          <a class="quick-link" href="shindan.html">性格タイプ診断</a>
+          <a class="quick-link" href="color.html">カラー診断</a>
+        </div>
+      </nav>
+
+      <div class="result-block hint">
+        <h3>ひとことヒント</h3>
+        <p id="ketsueki-hint"></p>
+      </div>
+
       <div class="result-block">
         <h3>このタイプの傾向</h3>
         <p id="ketsueki-text"></p>
@@ -85,24 +98,26 @@
         <h3>人と過ごすとき</h3>
         <p id="ketsueki-people"></p>
       </div>
-      <div class="result-block hint">
-        <h3>ひとことヒント</h3>
-        <p id="ketsueki-hint"></p>
-      </div>
       <div class="result-block">
         <h3>ラッキー提案</h3>
         <ul class="lucky-list" id="ketsueki-lucky"></ul>
-        <p class="result-note" id="ketsueki-lucky-note"></p>
       </div>
-      <div class="result-block">
-        <h3>この診断でわかること・わからないこと</h3>
-        <p>この診断は、ふだんの行動のくせを4つのタイプに分けて楽しむ読み物です。あなたの実際の血液型をたずねたり当てたりするものではなく、血液型と性格の関係を示すものでもありません。結果が実際の血液型と違っていても、まったく問題ありません。科学的な診断ではないので、自分やまわりの人を血液型で決めつけたり、人を判断する材料にしたりはしないでください。</p>
-        <p class="result-note">4つのタイプに、良い・悪いや上下はありません。どのタイプにも、それぞれの強みと気をつけたいことがあります。</p>
-      </div>
-      <div class="result-block about">
-        <h3>この診断について</h3>
-        <p id="ketsueki-about"></p>
-      </div>
+
+      <details class="result-details">
+        <summary>詳しく知りたい人へ（わかること・わからないこと・この診断について・ラッキー提案の注記）</summary>
+        <div class="result-details-body">
+          <div class="result-block">
+            <h3>この診断でわかること・わからないこと</h3>
+            <p>この診断は、ふだんの行動のくせを4つのタイプに分けて楽しむ読み物です。あなたの実際の血液型をたずねたり当てたりするものではなく、血液型と性格の関係を示すものでもありません。結果が実際の血液型と違っていても、まったく問題ありません。科学的な診断ではないので、自分やまわりの人を血液型で決めつけたり、人を判断する材料にしたりはしないでください。</p>
+            <p class="result-note">4つのタイプに、良い・悪いや上下はありません。どのタイプにも、それぞれの強みと気をつけたいことがあります。</p>
+          </div>
+          <div class="result-block about">
+            <h3>この診断について</h3>
+            <p id="ketsueki-about"></p>
+          </div>
+          <p class="result-note" id="ketsueki-lucky-note"></p>
+        </div>
+      </details>
 
       <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
     </div>

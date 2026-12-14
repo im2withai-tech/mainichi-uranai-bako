@@ -63,8 +63,19 @@
         <p class="result-label">あなたの誕生数は</p>
         <span class="number-emblem" id="seitan-number"></span>
         <p class="result-name" id="seitan-title"></p>
-        <p class="calc-steps" id="seitan-steps"></p>
-        <p class="calc-steps" id="seitan-master" hidden>途中で11または22になったので、このサイトではそれ以上足さずにその数で読んでいます。</p>
+      </div>
+
+      <nav class="result-quick" aria-label="結果のすぐ下の導線">
+        <div class="result-quick-row">
+          <span class="quick-label">つぎに</span>
+          <a class="quick-link" href="seiza.html">星座占い</a>
+          <a class="quick-link" href="kyusei.html">九星気学</a>
+        </div>
+      </nav>
+
+      <div class="result-block hint">
+        <h3>ひとことヒント</h3>
+        <p id="seitan-hint"></p>
       </div>
 
       <div class="result-block">
@@ -79,19 +90,26 @@
         <h3>仕事・勉強では</h3>
         <p id="seitan-work"></p>
       </div>
-      <div class="result-block hint">
-        <h3>ひとことヒント</h3>
-        <p id="seitan-hint"></p>
-      </div>
       <div class="result-block">
         <h3>ラッキー提案</h3>
         <ul class="lucky-list" id="seitan-lucky"></ul>
-        <p class="result-note" id="seitan-lucky-note"></p>
       </div>
-      <div class="result-block about">
-        <h3>この占いについて</h3>
-        <p id="seitan-about"></p>
-      </div>
+
+      <details class="result-details">
+        <summary>詳しく知りたい人へ（計算のしかた・この占いについて・ラッキー提案の注記）</summary>
+        <div class="result-details-body">
+          <div class="result-block">
+            <h3>計算のしかた</h3>
+            <p class="calc-steps" id="seitan-steps"></p>
+            <p class="calc-steps" id="seitan-master" hidden>途中で11または22になったので、このサイトではそれ以上足さずにその数で読んでいます。</p>
+          </div>
+          <div class="result-block about">
+            <h3>この占いについて</h3>
+            <p id="seitan-about"></p>
+          </div>
+          <p class="result-note" id="seitan-lucky-note"></p>
+        </div>
+      </details>
 
       <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
     </div>

@@ -48,14 +48,14 @@
       '1人目の誕生数：' + numberLabel(r.first) + '／2人目の誕生数：' + numberLabel(r.second) +
       '／ふたりの数：' + p.a + '+' + p.b + ' → ' + p.relation;
     document.getElementById('aisho-master').hidden = !(r.first.master || r.second.master);
-    document.getElementById('aisho-text').textContent = p.text;
-    document.getElementById('aisho-next').textContent = p.next;
-    document.getElementById('aisho-next-care').textContent = aisho.NEXT_STEP_CARE;
+    extras.setLeadText(document.getElementById('aisho-text'), p.text);
+    extras.setLeadText(document.getElementById('aisho-next'), p.next);
+    extras.setLeadText(document.getElementById('aisho-next-care'), aisho.NEXT_STEP_CARE);
     // 第4次改修：役回り・過ごし方・ラッキー提案・背景（表示のみ。計算は compute の結果をそのまま使う）
-    document.getElementById('aisho-role1').textContent = '1人目（数' + p.a + '）：' + aisho.ROLES[p.a];
-    document.getElementById('aisho-role2').textContent = '2人目（数' + p.b + '）：' + aisho.ROLES[p.b];
+    extras.setLeadText(document.getElementById('aisho-role1'), '1人目（数' + p.a + '）：' + aisho.ROLES[p.a]);
+    extras.setLeadText(document.getElementById('aisho-role2'), '2人目（数' + p.b + '）：' + aisho.ROLES[p.b]);
     var rd = aisho.RELATION_DETAILS[p.relation];
-    document.getElementById('aisho-scene').textContent = rd.scene;
+    extras.setLeadText(document.getElementById('aisho-scene'), rd.scene);
     extras.fillLucky(document.getElementById('aisho-lucky'), rd.lucky);
     document.getElementById('aisho-lucky-note').textContent = extras.LUCKY_NOTE;
     document.getElementById('aisho-about').textContent = aisho.ABOUT;

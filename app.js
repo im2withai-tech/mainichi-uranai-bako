@@ -116,12 +116,12 @@
     document.getElementById('result-main-emblem').textContent = main.short;
     document.getElementById('result-main-name').textContent = main.name;
     document.getElementById('result-main-tagline').textContent = main.tagline;
-    document.getElementById('result-strengths').textContent = main.strengths;
-    document.getElementById('result-pitfalls').textContent = main.pitfalls;
-    document.getElementById('result-hint').textContent = main.hint;
+    extras.setLeadText(document.getElementById('result-strengths'), main.strengths);
+    extras.setLeadText(document.getElementById('result-pitfalls'), main.pitfalls);
+    extras.setLeadText(document.getElementById('result-hint'), main.hint);
     // 第4次改修：観点分け・ラッキー提案・この診断について（表示のみ。判定には関わらない）
-    document.getElementById('result-relations').textContent = main.relations;
-    document.getElementById('result-work').textContent = main.work;
+    extras.setLeadText(document.getElementById('result-relations'), main.relations);
+    extras.setLeadText(document.getElementById('result-work'), main.work);
     extras.fillLucky(document.getElementById('result-lucky'), main.lucky);
     document.getElementById('result-lucky-note').textContent = extras.LUCKY_NOTE;
     document.getElementById('result-about').textContent = data.ABOUT;
@@ -130,7 +130,7 @@
     shelf.setTypeIcon(document.getElementById('result-sub-icon'), sub.id);
     document.getElementById('result-sub-emblem').textContent = sub.short;
     document.getElementById('result-sub-name').textContent = sub.name;
-    document.getElementById('result-sub-comment').textContent = sub.subComment;
+    extras.setLeadText(document.getElementById('result-sub-comment'), sub.subComment);
     document.getElementById('result-close').hidden = !result.closeCall;
 
     resetCopyUi();

@@ -69,9 +69,15 @@
         <p class="result-label">ふたりの組み合わせは</p>
         <span class="number-emblem" id="aisho-pair"></span>
         <p class="result-name" id="aisho-title"></p>
-        <p class="calc-steps" id="aisho-steps"></p>
-        <p class="calc-steps" id="aisho-master" hidden>誕生数が11または22の方は、組み合わせでは11を1+1 = 2、22を2+2 = 4として読んでいます。</p>
       </div>
+
+      <nav class="result-quick" aria-label="結果のすぐ下の導線">
+        <div class="result-quick-row">
+          <span class="quick-label">つぎに</span>
+          <a class="quick-link" href="henshin.html">返信のクセ診断</a>
+          <a class="quick-link" href="shindan.html">性格タイプ診断</a>
+        </div>
+      </nav>
 
       <div class="result-block">
         <h3>ふたりのテーマ</h3>
@@ -89,18 +95,29 @@
       <div class="result-block">
         <h3>ふたりのラッキー提案</h3>
         <ul class="lucky-list" id="aisho-lucky"></ul>
-        <p class="result-note" id="aisho-lucky-note"></p>
       </div>
       <div class="result-block">
         <h3>ふたりで次にできること</h3>
         <p id="aisho-next"></p>
         <p class="para-gap" id="aisho-next-care"></p>
       </div>
-      <div class="result-block">
-        <h3>この診断について</h3>
-        <p>ふたりの相性の良し悪しを決めたり、点数や順位をつけたりするものではありません。相手の気持ちや関係のゆくえを言い当てるものでもありません。実在の人を傷つけたり、からかったりする使い方はしないでください。</p>
-        <p class="para-gap" id="aisho-about"></p>
-      </div>
+
+      <details class="result-details">
+        <summary>詳しく知りたい人へ（計算のしかた・この診断について・ラッキー提案の注記）</summary>
+        <div class="result-details-body">
+          <div class="result-block">
+            <h3>計算のしかた</h3>
+            <p class="calc-steps" id="aisho-steps"></p>
+            <p class="calc-steps" id="aisho-master" hidden>誕生数が11または22の方は、組み合わせでは11を1+1 = 2、22を2+2 = 4として読んでいます。</p>
+          </div>
+          <div class="result-block">
+            <h3>この診断について</h3>
+            <p>ふたりの相性の良し悪しを決めたり、点数や順位をつけたりするものではありません。相手の気持ちや関係のゆくえを言い当てるものでもありません。実在の人を傷つけたり、からかったりする使い方はしないでください。</p>
+            <p class="para-gap" id="aisho-about"></p>
+          </div>
+          <p class="result-note" id="aisho-lucky-note"></p>
+        </div>
+      </details>
 
       <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
     </div>

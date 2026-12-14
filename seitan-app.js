@@ -45,11 +45,11 @@
     document.getElementById('seitan-title').textContent = res.title;
     document.getElementById('seitan-steps').textContent = '計算：' + r.steps.join(' → ');
     document.getElementById('seitan-master').hidden = !r.master;
-    document.getElementById('seitan-text').textContent = res.text;
-    document.getElementById('seitan-hint').textContent = res.hint;
+    extras.setLeadText(document.getElementById('seitan-text'), res.text);
+    extras.setLeadText(document.getElementById('seitan-hint'), res.hint);
     // 第4次改修：観点分け・ラッキー提案・この占いについて（表示のみ）
-    document.getElementById('seitan-relations').textContent = res.relations;
-    document.getElementById('seitan-work').textContent = res.work;
+    extras.setLeadText(document.getElementById('seitan-relations'), res.relations);
+    extras.setLeadText(document.getElementById('seitan-work'), res.work);
     extras.fillLucky(document.getElementById('seitan-lucky'), res.lucky);
     document.getElementById('seitan-lucky-note').textContent = extras.LUCKY_NOTE;
     document.getElementById('seitan-about').textContent = seitan.ABOUT;
