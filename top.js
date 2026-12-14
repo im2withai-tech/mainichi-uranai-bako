@@ -6,7 +6,12 @@
   'use strict';
 
   var daily = window.MAINICHI_DAILY;
-  var today = daily.localDateString(new Date());
+  var now = new Date();
+  var today = daily.localDateString(now);
+
+  // 夜空ヒーロー：日付と月齢（実算出）
+  document.getElementById('hero-date').textContent = daily.formatJa(today);
+  document.getElementById('hero-moon').textContent = window.MAINICHI_MOON.moonAge(now).toFixed(1);
   var msg = daily.pickForDate(today);
 
   if (msg) {

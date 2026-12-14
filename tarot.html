@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>タロット1枚引き｜まいにち占い箱</title>
+<meta name="description" content="大アルカナ22枚の名前から、日付をもとに今日の1枚を選んで、そのテーマを読む娯楽コンテンツです。">
+<meta name="theme-color" content="#0b0820">
+<meta property="og:title" content="タロット1枚引き｜まいにち占い箱">
+<meta property="og:description" content="大アルカナ22枚の名前から、日付をもとに今日の1枚を選んで、そのテーマを読む娯楽コンテンツです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/tarot.html">
+<meta property="og:image" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="brand-bar" aria-label="サイト">
+    <a class="brand" href="index.html">
+      <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M3 12.5h18M12 11v3"/>
+      </svg>
+      まいにち占い箱
+    </a>
+  </nav>
+
+  <header class="site-header">
+    <div class="page-hero" data-line="tarot">
+      <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M12 6.5v1.5M12 16v1.5"/></svg></span>
+      <div class="page-hero-text">
+        <h1 class="site-name">タロット<span class="accent">1枚引き</span></h1>
+        <p class="site-tagline">大アルカナ22枚の名前で読む、今日のテーマ</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice">
+    <strong>はじめに</strong><br>
+    この「タロット1枚引き」は、楽しむための娯楽コンテンツです。日付をもとに選ぶ大アルカナ22枚のテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+  </div>
+
+  <noscript>
+    <div class="notice">このページはブラウザの JavaScript を使って動きます。JavaScript を有効にしてご利用ください。</div>
+  </noscript>
+
+  <section id="tarot-result" aria-labelledby="tarot-name" hidden>
+    <div class="result-card">
+      <div class="result-hero">
+        <p class="result-label">今日のタロット<span id="tarot-date"></span></p>
+        <span class="number-emblem" id="tarot-no" aria-hidden="true"></span>
+        <p class="result-name" id="tarot-name"></p>
+        <p class="calc-steps" id="tarot-theme"></p>
+        <p class="result-note" id="tarot-name-note" hidden></p>
+      </div>
+
+      <div class="result-block hint">
+        <h3>カードからのひとこと</h3>
+        <p id="tarot-text"></p>
+      </div>
+      <div class="result-block">
+        <h3>過ごし方のヒント</h3>
+        <p id="tarot-scene"></p>
+      </div>
+      <div class="result-block">
+        <h3>気にかけておくとよいこと</h3>
+        <p id="tarot-care"></p>
+      </div>
+      <p class="result-note" id="tarot-how"></p>
+      <div class="result-block about">
+        <h3>タロット1枚引きについて</h3>
+        <p id="tarot-about"></p>
+        <p id="tarot-diff"></p>
+      </div>
+
+      <p class="result-note">※これは楽しむための読み物です。結果は将来を保証するものではありません。</p>
+    </div>
+
+    <div class="notice">
+      この「タロット1枚引き」は、楽しむための娯楽コンテンツです。日付をもとに選ぶ大アルカナ22枚のテーマで、科学的な根拠にもとづくものではなく、あなたの性格や将来を断定・保証するものではありません。就職・採用・医療・進路などの判断には使わず、深刻な悩みがある場合は、一人で抱え込まず公的な相談窓口をご利用ください（心の悩みは『よりそいホットライン』0120-279-338＝24時間・無料、契約や買い物のトラブルは『消費者ホットライン』188）。
+    </div>
+
+    <div class="btn-row">
+      <a class="btn secondary" href="rune.html">今日の一枚へ</a>
+      <a class="btn secondary" href="color.html">カラー診断へ</a>
+    </div>
+
+    <nav class="next-links" aria-label="つぎにどうぞ">
+      <p class="label">つぎにどうぞ</p>
+      <ul>
+        <li><a href="yume.html">夢占い辞典（夢に出てきたものをキーワードで探す）</a></li>
+        <li><a href="seiza.html">星座占い（12星座の傾向と日替わりの今日のテーマ）</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <h2 class="section-title">大アルカナ22枚</h2>
+  <div class="notice">
+    「タロット1枚引き」は、大アルカナ22枚の<strong>名前と番号だけ</strong>を使い、絵は使っていません。テーマと文章はこのサイトで書いたもので、名前の印象が強いカードも、見直しや始まりのテーマとして前向きに読みます。ほかのラインにあるラッキー提案は付けず、テーマと過ごし方だけを読む形です。
+  </div>
+  <div class="shelf" id="tarot-list"></div>
+
+  <footer class="site-footer">
+    <p><a href="index.html">トップへ戻る</a>｜まいにち占い箱</p>
+    <p>娯楽として楽しむ読み物です。個別の鑑定・相談は受け付けていません。</p>
+    <p class="ai-note">このサイトはAIを使って作成・運営しています。</p>
+    <p><a href="privacy.html">プライバシーポリシー</a>｜<a href="about.html">運営者情報・お問い合わせ</a></p>
+  </footer>
+
+</div>
+<script src="daily.js"></script>
+<script src="tarot.js"></script>
+<script src="tarot-app.js"></script>
+</body>
+</html>

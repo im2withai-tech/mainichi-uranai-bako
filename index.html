@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>まいにち占い箱｜暮らしの道具で見る、あなたの傾向</title>
-<meta name="description" content="質問に答える診断、生年月日や名前で見る占い、夢占い辞典や今日の一枚など12のラインを集めた、娯楽として楽しむ占い・診断サイトです。">
-<meta name="theme-color" content="#17151c">
+<meta name="description" content="タロット1枚引き、質問に答える診断、生年月日や名前で見る占い、夢占い辞典や今日の一枚など13のラインを集めた、娯楽として楽しむ占い・診断サイトです。">
+<meta name="theme-color" content="#0b0820">
 <meta property="og:title" content="まいにち占い箱｜暮らしの道具で見る、あなたの傾向">
-<meta property="og:description" content="性格タイプ診断・誕生日運勢・星座占い・夢占い辞典など12ラインの、娯楽として楽しむ占い・診断サイトです。">
+<meta property="og:description" content="タロット1枚引き・性格タイプ診断・誕生日運勢・星座占い・夢占い辞典など13ラインの、娯楽として楽しむ占い・診断サイトです。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://im2withai-tech.github.io/mainichi-uranai-bako/">
 <meta property="og:image" content="https://im2withai-tech.github.io/mainichi-uranai-bako/ogp.png">
@@ -18,125 +18,120 @@
 <div class="wrap">
 
   <header class="site-header is-top">
-    <div class="site-mark" aria-hidden="true">
-      <svg class="logo-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
-        <rect x="3" y="7" width="18" height="13" rx="2"/>
-        <path d="M3 12.5h18M12 11v3"/>
-      </svg>
+    <div class="date-row">
+      <span id="hero-date"></span>
+      <span class="moon-age">☾ 月齢 <b id="hero-moon"></b></span>
     </div>
-    <h1 class="site-name">まいにち<span class="accent">占い箱</span></h1>
-    <p class="site-tagline">暮らしの道具にたとえて見る、あなたの傾向</p>
+    <svg class="hero-art" width="210" height="152" viewBox="0 0 210 152" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f6e3a1"/>
+          <stop offset=".55" stop-color="#e0bc55"/>
+          <stop offset="1" stop-color="#b98f2e"/>
+        </linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#e8c96a" stop-opacity=".45"/>
+          <stop offset="1" stop-color="#e8c96a" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="crescent">
+          <circle cx="105" cy="42" r="34" fill="#fff"/>
+          <circle cx="122" cy="32" r="30" fill="#000"/>
+        </mask>
+      </defs>
+      <circle cx="105" cy="66" r="72" fill="url(#glow)"/>
+      <line x1="84" y1="58" x2="76" y2="104" stroke="#c9a44a" stroke-width="1.2"/>
+      <line x1="126" y1="58" x2="134" y2="104" stroke="#c9a44a" stroke-width="1.2"/>
+      <line x1="105" y1="72" x2="105" y2="100" stroke="#c9a44a" stroke-width="1.2"/>
+      <circle cx="105" cy="42" r="34" fill="url(#gold)" mask="url(#crescent)"/>
+      <path d="M52 30 l2.2 5.8 5.8 2.2 -5.8 2.2 -2.2 5.8 -2.2 -5.8 -5.8 -2.2 5.8 -2.2 Z" fill="#f3df9a"/>
+      <path d="M160 66 l1.7 4.5 4.5 1.7 -4.5 1.7 -1.7 4.5 -1.7 -4.5 -4.5 -1.7 4.5 -1.7 Z" fill="#f3df9a"/>
+      <path d="M146 18 l1.3 3.4 3.4 1.3 -3.4 1.3 -1.3 3.4 -1.3 -3.4 -3.4 -1.3 3.4 -1.3 Z" fill="#e8dcff"/>
+      <g>
+        <rect x="72" y="104" width="66" height="40" rx="5" fill="#241447" stroke="url(#gold)" stroke-width="2"/>
+        <rect x="68" y="96" width="74" height="13" rx="4" fill="#2e1a5c" stroke="url(#gold)" stroke-width="2"/>
+        <rect x="100" y="96" width="10" height="48" fill="url(#gold)" opacity=".9"/>
+        <circle cx="105" cy="112" r="6.5" fill="#171038" stroke="url(#gold)" stroke-width="2"/>
+        <path d="M105 107.5 l1.4 3.1 3.1 1.4 -3.1 1.4 -1.4 3.1 -1.4 -3.1 -3.1 -1.4 3.1 -1.4 Z" fill="#f3df9a"/>
+      </g>
+    </svg>
+    <h1 class="site-name">まいにち占い箱</h1>
+    <p class="site-tagline">夜ごとに、ひとつ開ける。</p>
+    <div class="hero-rule" aria-hidden="true"><span>✦</span></div>
+    <div class="fan" aria-hidden="true">
+      <div class="fan-card c1"><span class="corner tl">✦</span><span class="corner tr">✦</span><span class="motif">☾</span><span class="corner bl">✦</span><span class="corner br">✦</span></div>
+      <div class="fan-card c2"><span class="corner tl">✦</span><span class="corner tr">✦</span><span class="motif">✦</span><span class="corner bl">✦</span><span class="corner br">✦</span></div>
+      <div class="fan-card c3"><span class="corner tl">✦</span><span class="corner tr">✦</span><span class="motif">◆</span><span class="corner bl">✦</span><span class="corner br">✦</span></div>
+      <div class="fan-card c4"><span class="corner tl">✦</span><span class="corner tr">✦</span><span class="motif">✦</span><span class="corner bl">✦</span><span class="corner br">✦</span></div>
+      <div class="fan-card c5"><span class="corner tl">✦</span><span class="corner tr">✦</span><span class="motif">☾</span><span class="corner bl">✦</span><span class="corner br">✦</span></div>
+    </div>
+    <div class="draw-wrap">
+      <a class="draw-btn" href="tarot.html">カードを引く</a>
+      <p class="draw-sub">今日の一枚を、そっと開く</p>
+    </div>
   </header>
 
-  <div class="notice">
-    <strong>このサイトの診断について</strong><br>
-    このサイトの診断・占いは、楽しむための娯楽コンテンツです。科学的な診断ではなく、結果は将来を保証しません。就職・医療・進路などの判断には使わないでください。深刻な悩みは公的な相談窓口へ（心の悩み：よりそいホットライン 0120-279-338／契約や買い物のトラブル：消費者ホットライン 188）。
-  </div>
-
   <h2 class="section-title">診断ライン</h2>
-  <h3 class="label line-group-title">質問に答える診断（5）</h3>
   <div class="line-list">
     <a class="line-card" href="shindan.html" data-line="shindan">
       <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 12.5h18M12 11v3"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">性格タイプ診断</span>
-        <span class="line-desc">14の質問で見る、道具箱8タイプの傾向</span>
-      </span>
+      <span class="line-body"><span class="line-name">性格タイプ診断</span></span>
     </a>
     <a class="line-card" href="color.html" data-line="color">
       <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5c3 3.6 6 6.9 6 10.3a6 6 0 0 1-12 0C6 10.4 9 7.1 12 3.5z"/><path d="M9.2 14.4a2.9 2.9 0 0 0 2.3 2.6"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">カラー診断</span>
-        <span class="line-desc">5つの質問で見る、今の気分のテーマカラー</span>
-      </span>
+      <span class="line-body"><span class="line-name">カラー診断</span></span>
     </a>
     <a class="line-card" href="henshin.html" data-line="henshin">
       <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/><path d="M10.5 8.5 8 11l2.5 2.5M8 11h5.5a2.5 2.5 0 0 1 2.5 2.5"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">返信のクセ診断</span>
-        <span class="line-desc">8つの質問で見る、返し方の「速さ」と「温度」</span>
-      </span>
+      <span class="line-body"><span class="line-name">返信のクセ診断</span></span>
     </a>
     <a class="line-card" href="ketsueki.html" data-line="ketsueki">
       <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5c2.9 3.9 5.5 7.1 5.5 10.3a5.5 5.5 0 1 1-11 0c0-3.2 2.6-6.4 5.5-10.3z"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">血液型タイプ診断</span>
-        <span class="line-desc">8つの質問で見る、行動のくせの4タイプ（実際の血液型はたずねません）</span>
-      </span>
+      <span class="line-body"><span class="line-name">血液型タイプ診断</span></span>
     </a>
-    <div class="line-card disabled" data-line="shigoto">
-      <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="11.5" rx="2"/><path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8M3 12.5c2.9 1.2 5.9 1.8 9 1.8s6.1-.6 9-1.8M12 13.3v2"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">仕事タイプ診断<span class="badge soon">準備中</span></span>
-        <span class="line-desc">働き方や強みの傾向を見る診断（準備中）</span>
-      </span>
-    </div>
-  </div>
-  <h3 class="label line-group-title">生年月日・名前で見る（6）</h3>
-  <div class="line-list">
     <a class="line-card" href="seitan.html" data-line="seitan">
       <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="12.5" width="16" height="7.5" rx="1.5"/><path d="M4 16c2.7 1.2 5.3 1.2 8 0s5.3-1.2 8 0M8 12.5V10M12 12.5V10M16 12.5V10M8 7.6c-.7 0-1.1-.5-1.1-1.1 0-.8 1.1-2 1.1-2s1.1 1.2 1.1 2c0 .6-.4 1.1-1.1 1.1zM12 7.6c-.7 0-1.1-.5-1.1-1.1 0-.8 1.1-2 1.1-2s1.1 1.2 1.1 2c0 .6-.4 1.1-1.1 1.1zM16 7.6c-.7 0-1.1-.5-1.1-1.1 0-.8 1.1-2 1.1-2s1.1 1.2 1.1 2c0 .6-.4 1.1-1.1 1.1z"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">誕生日運勢</span>
-        <span class="line-desc">生年月日から出す「誕生数」のテーマ</span>
-      </span>
+      <span class="line-body"><span class="line-name">誕生日運勢</span></span>
     </a>
     <a class="line-card" href="seiza.html" data-line="seiza">
       <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3.5Q10.8 9.2 16.5 10 10.8 10.8 10 16.5 9.2 10.8 3.5 10 9.2 9.2 10 3.5z"/><circle cx="18" cy="17.5" r="1.5"/><circle cx="18.5" cy="5" r="1"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">星座占い</span>
-        <span class="line-desc">12星座の傾向と、日替わりの今日のテーマ</span>
-      </span>
+      <span class="line-body"><span class="line-name">星座占い</span></span>
     </a>
     <a class="line-card" href="eto.html" data-line="eto">
       <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12a7 7 0 1 1-2.05-4.95M13.9 7.05h3.05V4"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">干支占い</span>
-        <span class="line-desc">生まれ年の十二支と、今年のテーマ</span>
-      </span>
+      <span class="line-body"><span class="line-name">干支占い</span></span>
     </a>
     <a class="line-card" href="kyusei.html" data-line="kyusei">
       <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="1.5"/><circle cx="12" cy="6" r="1.5"/><circle cx="18" cy="6" r="1.5"/><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="18" cy="12" r="1.5"/><circle cx="6" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">九星気学</span>
-        <span class="line-desc">生年月日から出す本命星の傾向</span>
-      </span>
+      <span class="line-body"><span class="line-name">九星気学</span></span>
     </a>
     <a class="line-card" href="aisho.html" data-line="aisho">
       <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19.5s-7.5-4.6-7.5-10A4 4 0 0 1 12 7.2a4 4 0 0 1 7.5 2.3c0 5.4-7.5 10-7.5 10z"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">相性診断</span>
-        <span class="line-desc">ふたりの誕生数を掛け合わせたテーマ</span>
-      </span>
+      <span class="line-body"><span class="line-name">相性診断</span></span>
     </a>
     <a class="line-card" href="kakusu.html" data-line="kakusu">
       <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 19.5l1-4L16 5a2.1 2.1 0 0 1 3 3L8.5 18.5z"/><path d="M14 7l3 3M5.5 15.5l3 3"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">名前の画数占い</span>
-        <span class="line-desc">かなの画数から出す数のテーマ</span>
-      </span>
+      <span class="line-body"><span class="line-name">名前の画数占い</span></span>
     </a>
-  </div>
-  <h3 class="label line-group-title">辞典と日替わりカード（2）</h3>
-  <div class="line-list">
     <a class="line-card" href="yume.html" data-line="yume">
       <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.7 6.1A7.5 7.5 0 1 0 18.4 14.8 6.5 6.5 0 0 1 9.7 6.1z"/><path d="M18.5 2.5v4M16.5 4.5h4"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">夢占い辞典</span>
-        <span class="line-desc">夢に出てきたものをキーワードで探す辞典</span>
-      </span>
+      <span class="line-body"><span class="line-name">夢占い辞典</span></span>
     </a>
     <a class="line-card" href="rune.html" data-line="rune">
       <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8.5l3 3.5-3 3.5-3-3.5z"/></svg></span>
-      <span class="line-body">
-        <span class="line-name">今日の一枚</span>
-        <span class="line-desc">オリジナルカード12枚から選ぶ今日の1枚</span>
-      </span>
+      <span class="line-body"><span class="line-name">今日の一枚</span></span>
     </a>
+    <div class="line-card disabled" data-line="shigoto">
+      <span class="line-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="11.5" rx="2"/><path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8M3 12.5c2.9 1.2 5.9 1.8 9 1.8s6.1-.6 9-1.8M12 13.3v2"/></svg></span>
+      <span class="line-body"><span class="line-name">仕事タイプ診断<span class="badge soon">準備中</span></span></span>
+    </div>
   </div>
 
-  <section class="daily-card" id="daily" aria-labelledby="daily-title" hidden>
+  <a class="hitokoto-bar" href="#daily">
+    <span class="label">今日のひとこと</span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+
+<section class="daily-card" id="daily" aria-labelledby="daily-title" hidden>
     <div class="daily-head">
       <h2 class="daily-title" id="daily-title">今日のひとこと</h2>
       <p class="daily-date" id="daily-date"></p>
@@ -151,7 +146,12 @@
   <h2 class="section-title">性格タイプ診断の8タイプ</h2>
   <div class="shelf" id="type-shelf"></div>
 
-  <footer class="site-footer">
+  <div class="notice top-notice">
+    <strong>このサイトの診断について</strong><br>
+    このサイトの診断・占いは、楽しむための娯楽コンテンツです。科学的な診断ではなく、結果は将来を保証しません。就職・医療・進路などの判断には使わないでください。深刻な悩みは公的な相談窓口へ（心の悩み：よりそいホットライン 0120-279-338／契約や買い物のトラブル：消費者ホットライン 188）。
+  </div>
+
+<footer class="site-footer">
     <p>まいにち占い箱｜娯楽として楽しむ読み物です。個別の鑑定・相談は受け付けていません。</p>
     <p class="ai-note">このサイトはAIを使って作成・運営しています。</p>
     <p><a href="privacy.html">プライバシーポリシー</a>｜<a href="about.html">運営者情報・お問い合わせ</a></p>
@@ -160,6 +160,7 @@
 </div>
 <script src="data.js"></script>
 <script src="daily.js"></script>
+<script src="moon.js"></script>
 <script src="shelf.js"></script>
 <script src="extras.js"></script>
 <script src="top.js"></script>

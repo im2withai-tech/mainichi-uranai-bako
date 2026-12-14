@@ -1,42 +1,39 @@
 /* まいにち占い箱 共通スタイル
- *  - 配色B案「墨の箱」（2026-12-14 健選定）：入口（トップのヘッダー・サブページのブランドバー）は
- *    墨地に金の三日月というアイコンの世界観で、本文は生成りの地＋墨色の文字のまま読みやすさを保つ。
- *  - 金色はヘッダーの印・タグライン、進捗バー・選択中の印・見出しの小マーカー、主要ボタン（.btn）の文字に使う。
- *  - 区切りは影ではなく 1px 罫線と余白。角丸は最大 8px。余白は 8px の倍数。
- *  - スマホ表示を基準に組み、幅が広い画面では余白を足す。
- *  - タイプ別の色は data-type 属性で切り替える。
+ *  - A×C合体案「夜空」（2026-12-14 健選定）：全面ダーク紺紫＋星空、金 #d4af37 系、明朝見出し。
+ *    トップは夜空ヒーロー（金の三日月から吊るされた箱）＋金縁カード扇形＋説明なしタイル。
+ *  - 区切りは金の 1px 罫線と余白。スマホ表示を基準に組み、横スクロールは出さない。
+ *  - タイプ別の色は data-type 属性、ライン別の色は data-line 属性で切り替える。
  */
 :root {
-  /* 地と文字 */
-  --bg: #faf6ec;          /* 生成り（B案でわずかに温かく。旧 #fbfaf7） */
-  --surface: #ffffff;
-  --text: #24211d;        /* 墨 */
-  --text-sub: #4a453e;
-  --muted: #58524a;       /* 補足・ラベル。2026-12-02 第4次改修で濃くした（旧 #6b655c＝地の上 5.53）。
-                           地 #faf6ec の上 7.15・白 7.72・#f0efed の上 6.72。--text-sub より一段淡い */
-  --muted-weight: 500;    /* 補足テキストの太さ（第4次改修。細い字が薄く見える対策） */
-  --line: #e6e0d2;        /* 罫線 */
-  --line-strong: #cfc6b2;
-  --control: #8a8378;     /* ラジオの枠など（地の上で 3:1 以上） */
+  /* 地と文字（A×C合体案「夜空」2026-12-14 健選定：全面ダーク紺紫＋金。モック uranai-redesign-ac-html） */
+  --bg: #120b2e;          /* 夜空の地（グラデーションの基準色） */
+  --surface: rgba(255, 255, 255, 0.045); /* カード・入力欄の淡い地 */
+  --text: #f5eedd;        /* 生成り白（地 #171038 の上 15.6） */
+  --text-sub: #e6ddc8;
+  --muted: #b3a6d4;       /* 補足・ラベル（地の上 8.0） */
+  --muted-weight: 500;
+  --line: rgba(212, 175, 55, 0.28);       /* 金の罫線 */
+  --line-strong: rgba(212, 175, 55, 0.55);
+  --control: #a99fc4;     /* ラジオの枠など（地の上で 7.2） */
 
-  /* 墨の箱（ヘッダー帯と主要ボタン） */
-  --sumi: #17151c;        /* 墨地。アイコン（墨地に金の三日月）の地に合わせる */
-  --sumi-hover: #26222e;
-  --sumi-text: #f5efe2;   /* 墨地の上の生成り白（コントラスト比 15.8） */
-  --gold-on-sumi: #e8c97a;/* 墨地の上の金文字（コントラスト比 11.3） */
+  /* 夜空（ヘッダー帯と主要ボタン） */
+  --sumi: #0b0820;        /* 最も深い紺紫 */
+  --sumi-hover: #241447;
+  --sumi-text: #f5eedd;
+  --gold-on-sumi: #e8c96a;/* 金文字（コントラスト比 12.2） */
 
-  /* アクセント（点でだけ使う） */
-  --accent: #e8a812;
-  --accent-ink: #7d5800;  /* 文字として使う濃い金色 */
-  --accent-wash: #fdf8ea; /* 選択中の行のごく淡い背景 */
+  /* アクセント（金 #d4af37 系） */
+  --accent: #d4af37;
+  --accent-ink: #e8c96a;  /* 文字として使う金色（地の上 11.1） */
+  --accent-wash: rgba(212, 175, 55, 0.14); /* 選択中の行の淡い金地 */
 
   /* 状態 */
-  --danger: #b3261e;
-  --danger-wash: #fdf4f3;
-  --ok: #2f7d4a;
+  --danger: #ff9d94;
+  --danger-wash: rgba(255, 120, 110, 0.12);
+  --ok: #8fd6a8;
 
-  --radius: 8px;
-  --radius-sm: 4px;
+  --radius: 14px;
+  --radius-sm: 8px;
   --tap: 48px;
 
   /* 余白（8px グリッド） */
@@ -49,18 +46,19 @@
 
   /* タイプ指定が無いとき（誕生数ページなど）の既定 */
   --type-color: var(--accent-ink);
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif;
 }
 
 /* タイプ別の色：彩度を落とした8色。使う場所は色点・小さな印だけ。
  * 文字色に使っても白・地（--bg）の上でコントラスト比 4.5 以上になる濃さにしている。 */
-[data-type="donabe"]   { --type-color: #96563a; }
-[data-type="tane"]     { --type-color: #4e6a3c; }
-[data-type="hasami"]   { --type-color: #4f6178; }
-[data-type="itomaki"]  { --type-color: #8f5367; }
-[data-type="tokei"]    { --type-color: #3e6a67; }
-[data-type="kagi"]     { --type-color: #615a86; }
-[data-type="dogubako"] { --type-color: #7a5f2c; }
-[data-type="kasa"]     { --type-color: #436385; }
+[data-type="donabe"]   { --type-color: #d99a72; }
+[data-type="tane"]     { --type-color: #9dbb7e; }
+[data-type="hasami"]   { --type-color: #93a9c4; }
+[data-type="itomaki"]  { --type-color: #c99aa9; }
+[data-type="tokei"]    { --type-color: #84b8b3; }
+[data-type="kagi"]     { --type-color: #a79fd0; }
+[data-type="dogubako"] { --type-color: #c9a44a; }
+[data-type="kasa"]     { --type-color: #8fb0d4; }
 
 * { box-sizing: border-box; }
 
@@ -73,14 +71,48 @@ body {
   margin: 0;
   font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic,
     "Noto Sans JP", "Meiryo", sans-serif;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse 90% 340px at 50% 0%, rgba(109, 76, 190, 0.45), rgba(109, 76, 190, 0) 70%),
+    radial-gradient(ellipse 110% 420px at 50% 46%, rgba(74, 44, 140, 0.35), rgba(74, 44, 140, 0) 70%),
+    linear-gradient(180deg, #0b0820 0%, #171038 34%, #1d1145 58%, #120b2e 100%);
+  background-attachment: fixed;
   color: var(--text);
+  overflow-x: hidden;
   font-size: 16px;
   line-height: 1.9;
   letter-spacing: 0.03em;
   font-feature-settings: "palt" 1;
   -webkit-font-smoothing: antialiased;
 }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 6%, #fff8dc 50%, transparent 51%),
+    radial-gradient(1px 1px at 20% 15%, #e8dcff 50%, transparent 51%),
+    radial-gradient(2px 2px at 30% 4%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1px 1px at 42% 11%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 61% 5%, #fff3c9 50%, transparent 51%),
+    radial-gradient(1px 1px at 75% 13%, #e8dcff 50%, transparent 51%),
+    radial-gradient(2px 2px at 89% 7%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1px 1px at 93% 20%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 25%, #e8dcff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 14% 36%, #fff8dc 50%, transparent 51%),
+    radial-gradient(1px 1px at 87% 34%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 79% 47%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 11% 54%, #e8dcff 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 62%, #fff8dc 50%, transparent 51%),
+    radial-gradient(1px 1px at 7% 73%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 94% 82%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1px 1px at 18% 90%, #e8dcff 50%, transparent 51%),
+    radial-gradient(1px 1px at 85% 94%, #ffffff 50%, transparent 51%);
+  opacity: 0.9;
+}
+
+.wrap { position: relative; }
 
 p { margin: 0; }
 
@@ -91,7 +123,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--gold-on-sumi);
   outline-offset: 3px;
 }
 
@@ -121,10 +153,7 @@ a {
   align-items: center;
   margin: 0 0 var(--s5);
   padding: var(--s1) 0;
-  background: var(--sumi);
-  /* .wrap の左右余白を越えて画面いっぱいに墨地を敷く（レイアウトは動かさない） */
-  box-shadow: 0 0 0 100vmax var(--sumi);
-  clip-path: inset(0 -100vmax);
+  border-bottom: 1px solid var(--line);
 }
 
 .brand {
@@ -166,11 +195,9 @@ header.site-header {
 /* トップは最上部にブランドを置く。墨地の帯（B案「墨の箱」）にして、
  * 生成りの本文へ切り替わる「夜の箱を開ける」入口にする */
 header.site-header.is-top {
-  padding-top: var(--s5);
-  margin-bottom: var(--s5);
-  background: var(--sumi);
-  box-shadow: 0 0 0 100vmax var(--sumi);
-  clip-path: inset(0 -100vmax);
+  padding-top: var(--s3);
+  margin-bottom: 0;
+  text-align: center;
 }
 
 header.site-header.is-top .site-mark { color: var(--gold-on-sumi); }
@@ -186,6 +213,7 @@ header.site-header.is-top .site-tagline { color: var(--gold-on-sumi); }
 }
 
 .site-name {
+  font-family: var(--serif);
   margin: 0;
   font-size: 1.75rem;  /* 28px */
   font-weight: 700;
@@ -233,6 +261,7 @@ noscript .notice {
 
 /* ---------- セクション見出し ---------- */
 h2.section-title {
+  font-family: var(--serif);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -245,12 +274,14 @@ h2.section-title {
 
 /* 見出しの小マーカー（黄色の点） */
 h2.section-title::before {
+  /* 金の小マーカー */
   content: "";
   flex: none;
   width: 6px;
   height: 6px;
   border-radius: 1px;
   background: var(--accent);
+  transform: rotate(45deg);
 }
 
 /* ---------- 今日のひとこと（囲う意味がある唯一のカード） ---------- */
@@ -304,6 +335,7 @@ h2.section-title::before {
 }
 
 .daily-text {
+  font-family: var(--serif);
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.8;
@@ -397,22 +429,22 @@ a.line-card::after {
  * --line-color：線画の色（白・淡い地の上でコントラスト比 4.5 以上）
  * 準備中のアイコンは --line-color ではなく --control（地 #f0efed の上で約 3.3:1。無効状態の飾り）
  * --line-wash ：アイコンタイルの淡い地 */
-[data-line]            { --line-color: var(--muted); --line-wash: #f0efed; }
-[data-line="shindan"]  { --line-color: #7d5800; --line-wash: #f8f2e4; }
-[data-line="seitan"]   { --line-color: #a05a36; --line-wash: #f7ece5; }
-[data-line="seiza"]    { --line-color: #46586e; --line-wash: #eaeef2; }
-[data-line="eto"]      { --line-color: #4e6a3c; --line-wash: #edf3e9; }
-[data-line="kyusei"]   { --line-color: #615a86; --line-wash: #ecebf2; }
-[data-line="color"]    { --line-color: #8f5367; --line-wash: #f3eaed; }
-[data-line="aisho"]    { --line-color: #a34a5e; --line-wash: #f5e8eb; }
-[data-line="yume"]     { --line-color: #3e6a67; --line-wash: #eaf3f3; }
-[data-line="rune"]     { --line-color: #436385; --line-wash: #e8eef4; }
-[data-line="kakusu"]   { --line-color: #96563a; --line-wash: #f6ebe6; }
+[data-line]            { --line-color: var(--muted); --line-wash: rgba(255, 255, 255, 0.05); }
+[data-line="shindan"]  { --line-color: #e8c96a; --line-wash: rgba(255, 255, 255, 0.05); }
+[data-line="seitan"]   { --line-color: #e0a37c; --line-wash: rgba(255, 255, 255, 0.05); }
+[data-line="seiza"]    { --line-color: #a9bde0; --line-wash: rgba(255, 255, 255, 0.05); }
+[data-line="eto"]      { --line-color: #a8c48c; --line-wash: rgba(255, 255, 255, 0.05); }
+[data-line="kyusei"]   { --line-color: #b3a6d4; --line-wash: rgba(255, 255, 255, 0.05); }
+[data-line="color"]    { --line-color: #d3a3b5; --line-wash: rgba(255, 255, 255, 0.05); }
+[data-line="aisho"]    { --line-color: #e59aab; --line-wash: rgba(255, 255, 255, 0.05); }
+[data-line="yume"]     { --line-color: #8fc4bf; --line-wash: rgba(255, 255, 255, 0.05); }
+[data-line="rune"]     { --line-color: #9db9dd; --line-wash: rgba(255, 255, 255, 0.05); }
+[data-line="kakusu"]   { --line-color: #d99a72; --line-wash: rgba(255, 255, 255, 0.05); }
 /* 2026-12-07 追加の2ライン：新しい色は作らず、既存のタイプ色（hasami・dogubako）と既存の地（seiza・shindan）を再利用 */
-[data-line="henshin"]  { --line-color: #4f6178; --line-wash: #eaeef2; }
-[data-line="ketsueki"] { --line-color: #7a5f2c; --line-wash: #f8f2e4; }
+[data-line="henshin"]  { --line-color: #93a9c4; --line-wash: rgba(255, 255, 255, 0.05); }
+[data-line="ketsueki"] { --line-color: #c9a44a; --line-wash: rgba(255, 255, 255, 0.05); }
 /* 2026-12-14 追加（タロット1枚引き）：新しい色は作らず、既存の九星気学の組（線画色・地）をそのまま再利用 */
-[data-line="tarot"]    { --line-color: #615a86; --line-wash: #ecebf2; }
+[data-line="tarot"]    { --line-color: #b3a6d4; --line-wash: rgba(255, 255, 255, 0.05); }
 
 /* トップの診断ライン：探し方別の3カテゴリの見出し（2026-12-14 a-20261214）。
  * 文字の見た目は既存の .label（13px・字間 0.12em・--muted・太字）のまま。ここでは余白だけを決める。
@@ -559,7 +591,7 @@ a.line-card::after {
   z-index: 5;
   margin: 0 0 var(--s4);
   padding: 12px 0 0;
-  background: var(--bg);
+  background: rgba(18, 11, 46, 0.92);
 }
 
 .progress {
@@ -662,8 +694,8 @@ a.line-card::after {
 }
 
 .choice input:checked {
-  border-color: var(--text);
-  background: radial-gradient(circle, var(--text) 0 4.5px, var(--surface) 5px);
+  border-color: var(--accent);
+  background: radial-gradient(circle, var(--accent) 0 4.5px, transparent 5px);
 }
 
 @media (hover: hover) {
@@ -679,11 +711,11 @@ a.line-card::after {
 
 /* キーボード操作のときのフォーカス枠。
  * 既定はラジオ自体に出し、:has() が使えるブラウザでは行全体に出す */
-.choice input:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.choice input:focus-visible { outline: 2px solid var(--gold-on-sumi); outline-offset: 3px; }
 @supports selector(:has(*)) {
   .choice input:focus-visible { outline: none; }
   .choice:has(input:focus-visible) {
-    outline: 2px solid var(--text);
+    outline: 2px solid var(--gold-on-sumi);
     outline-offset: -2px;
     border-radius: var(--radius-sm);
   }
@@ -709,10 +741,12 @@ a.line-card::after {
   min-height: 52px;
   min-width: 220px;
   padding: 12px 32px;
-  border: 1px solid var(--sumi);
-  border-radius: var(--radius);
-  background: var(--sumi);     /* 主要CTAは墨地に金文字（B案。冒頭の方針コメント参照） */
-  color: var(--gold-on-sumi);  /* #e8c97a on #17151c = 11.3:1 */
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3df9a 0%, #e0bc55 48%, #c9a44a 100%);
+  color: #2a1a05;
+  font-family: var(--serif);
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
   font: inherit;
   font-size: 1rem;
   font-weight: 700;
@@ -725,7 +759,7 @@ a.line-card::after {
 }
 
 @media (hover: hover) {
-  .btn:hover { background: var(--sumi-hover); border-color: var(--sumi-hover); }  /* 金文字 on #26222e = 9.7:1 */
+  .btn:hover { background: linear-gradient(180deg, #f7e7ae 0%, #e8c96a 48%, #d4af37 100%); border-color: var(--accent); }
 }
 
 .btn:active { transform: translateY(1px); }
@@ -736,10 +770,12 @@ a.line-card::after {
   background: var(--surface);
   color: var(--text);
   border-color: var(--line-strong);
+  box-shadow: none;
+  font-family: inherit;
 }
 
 @media (hover: hover) {
-  .btn.secondary:hover { background: var(--surface); border-color: var(--text); }
+  .btn.secondary:hover { background: rgba(212, 175, 55, 0.12); border-color: var(--accent); }
 }
 
 .btn.small {
@@ -765,7 +801,7 @@ a.line-card::after {
 .result-card {
   margin-top: var(--s5);
   padding: var(--s4) 0 0;
-  border-top: 2px solid var(--text);
+  border-top: 2px solid var(--accent);
 }
 
 .result-hero {
@@ -796,6 +832,7 @@ a.line-card::after {
 }
 
 .result-name {
+  font-family: var(--serif);
   margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
@@ -822,12 +859,41 @@ a.line-card::after {
 
 .result-block h3 { margin: 0 0 var(--s1); }
 
-.result-block p { margin: 0; }
+.result-block body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 6%, #fff8dc 50%, transparent 51%),
+    radial-gradient(1px 1px at 20% 15%, #e8dcff 50%, transparent 51%),
+    radial-gradient(2px 2px at 30% 4%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1px 1px at 42% 11%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 61% 5%, #fff3c9 50%, transparent 51%),
+    radial-gradient(1px 1px at 75% 13%, #e8dcff 50%, transparent 51%),
+    radial-gradient(2px 2px at 89% 7%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1px 1px at 93% 20%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 25%, #e8dcff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 14% 36%, #fff8dc 50%, transparent 51%),
+    radial-gradient(1px 1px at 87% 34%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 79% 47%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 11% 54%, #e8dcff 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 62%, #fff8dc 50%, transparent 51%),
+    radial-gradient(1px 1px at 7% 73%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 94% 82%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1px 1px at 18% 90%, #e8dcff 50%, transparent 51%),
+    radial-gradient(1px 1px at 85% 94%, #ffffff 50%, transparent 51%);
+  opacity: 0.9;
+}
+
+.wrap { position: relative; }
+
+p { margin: 0; }
 
 /* ひとことヒント：枠で囲まず、左罫線＋インデントの引用形式 */
 .result-block.hint {
   padding: 4px 0 4px 20px;
-  border-left: 2px solid var(--text);
+  border-left: 2px solid var(--accent);
 }
 
 .result-block.hint p {
@@ -892,7 +958,36 @@ a.line-card::after {
 }
 
 .sub-card .result-name { margin: 0 0 var(--s1); font-size: 1.375rem; }
-.sub-card p { margin: 0; }
+.sub-card body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 6%, #fff8dc 50%, transparent 51%),
+    radial-gradient(1px 1px at 20% 15%, #e8dcff 50%, transparent 51%),
+    radial-gradient(2px 2px at 30% 4%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1px 1px at 42% 11%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 61% 5%, #fff3c9 50%, transparent 51%),
+    radial-gradient(1px 1px at 75% 13%, #e8dcff 50%, transparent 51%),
+    radial-gradient(2px 2px at 89% 7%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1px 1px at 93% 20%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 25%, #e8dcff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 14% 36%, #fff8dc 50%, transparent 51%),
+    radial-gradient(1px 1px at 87% 34%, #ffffff 50%, transparent 51%),
+    radial-gradient(1px 1px at 79% 47%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 11% 54%, #e8dcff 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 62%, #fff8dc 50%, transparent 51%),
+    radial-gradient(1px 1px at 7% 73%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 94% 82%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1px 1px at 18% 90%, #e8dcff 50%, transparent 51%),
+    radial-gradient(1px 1px at 85% 94%, #ffffff 50%, transparent 51%);
+  opacity: 0.9;
+}
+
+.wrap { position: relative; }
+
+p { margin: 0; }
 .sub-body { min-width: 0; }
 
 /* ---------- タイプ一覧（道具の棚）：罫線リスト＋色点 ---------- */
@@ -960,12 +1055,13 @@ a.line-card::after {
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
+  color-scheme: dark;
   font: inherit;
   font-size: 1.125rem;
 }
 
-.date-form input[type="date"]:focus { border-color: var(--text); outline: none; }
-.date-form input[type="date"]:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.date-form input[type="date"]:focus { border-color: var(--accent); outline: none; }
+.date-form input[type="date"]:focus-visible { outline: 2px solid var(--gold-on-sumi); outline-offset: 2px; }
 
 .date-form .btn-row { justify-content: flex-start; margin-bottom: 0; }
 
@@ -986,7 +1082,7 @@ a.line-card::after {
 .number-emblem {
   display: block;
   margin: 0 0 var(--s1);
-  color: var(--text);
+  color: var(--gold-on-sumi);
   font: 700 4.5rem/1 Georgia, "Times New Roman", serif;
   letter-spacing: 0.02em;
 }
@@ -1019,14 +1115,15 @@ a.line-card::after {
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
+  color-scheme: dark;
   font: inherit;
   font-size: 1.125rem;
 }
 
 .date-form input[type="text"]:focus,
-.date-form input[type="search"]:focus { border-color: var(--text); outline: none; }
+.date-form input[type="search"]:focus { border-color: var(--accent); outline: none; }
 .date-form input[type="text"]:focus-visible,
-.date-form input[type="search"]:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.date-form input[type="search"]:focus-visible { outline: 2px solid var(--gold-on-sumi); outline-offset: 2px; }
 
 /* 相性診断：入力欄が2つ */
 .date-form .field + .field { margin-top: var(--s3); }
@@ -1044,14 +1141,14 @@ a.line-card::after {
 
 /* 返信のクセ診断・血液型タイプ診断（2026-12-07）のタイプ：色点（.emblem）にだけ使う。
  * 新しい色は作らず、性格タイプ診断の8色（コントラスト比 4.5 以上）から再利用する。 */
-[data-type="sokutatsu"] { --type-color: #96563a; }
-[data-type="kaisoku"]   { --type-color: #4f6178; }
-[data-type="tegami"]    { --type-color: #8f5367; }
-[data-type="okitegami"] { --type-color: #3e6a67; }
-[data-type="a"]         { --type-color: #436385; }
-[data-type="b"]         { --type-color: #4e6a3c; }
-[data-type="o"]         { --type-color: #7a5f2c; }
-[data-type="ab"]        { --type-color: #615a86; }
+[data-type="sokutatsu"] { --type-color: #d99a72; }
+[data-type="kaisoku"]   { --type-color: #93a9c4; }
+[data-type="tegami"]    { --type-color: #c99aa9; }
+[data-type="okitegami"] { --type-color: #84b8b3; }
+[data-type="a"]         { --type-color: #8fb0d4; }
+[data-type="b"]         { --type-color: #9dbb7e; }
+[data-type="o"]         { --type-color: #c9a44a; }
+[data-type="ab"]        { --type-color: #a79fd0; }
 
 /* つぎにどうぞ（2026-12-07）：全ラインの結果画面の末尾（もう一度診断する の下・結果画面の </section> の直前）。
  * デザイン第2版どおり、区切りは 1px 罫線と余白だけ。新しい色・カード・影・地・黄色は使わない。
@@ -1164,3 +1261,145 @@ footer.site-footer .ai-note { font-size: 0.8125rem; color: var(--text-sub); } /*
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- トップ：夜空ヒーロー（A×C合体案） ---------- */
+.date-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s1);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: #c9bde0;
+}
+.date-row .moon-age { color: var(--gold-on-sumi); white-space: nowrap; }
+.hero-art { display: block; margin: 2px auto 0; max-width: 100%; height: auto; }
+header.site-header.is-top .site-name {
+  font-size: 2.125rem;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  color: #f7ecd2;
+  text-shadow: 0 2px 18px rgba(232, 201, 106, 0.35);
+}
+header.site-header.is-top .site-tagline {
+  margin-top: 5px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: #c9bde0;
+}
+.hero-rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 13px; }
+.hero-rule::before, .hero-rule::after { content: ""; width: 64px; height: 1px; }
+.hero-rule::before { background: linear-gradient(90deg, transparent, #c9a44a); }
+.hero-rule::after { background: linear-gradient(90deg, #c9a44a, transparent); }
+.hero-rule span { color: var(--gold-on-sumi); font-size: 0.6875rem; }
+
+/* 金縁カードの扇形 */
+.fan { position: relative; width: min(350px, 100%); height: 196px; margin: 16px auto 0; }
+.fan .fan-card {
+  position: absolute; left: 50%; top: 22px; width: 92px; height: 138px; margin-left: -46px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #2c1858 0%, #1d0f42 55%, #150a33 100%);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(232, 201, 106, 0.25);
+  transform-origin: 50% 135%;
+  display: flex; align-items: center; justify-content: center;
+}
+.fan .fan-card::after {
+  content: ""; position: absolute; inset: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 6px; pointer-events: none;
+}
+.fan .motif { color: var(--gold-on-sumi); font-size: 1.875rem; line-height: 1; text-shadow: 0 0 14px rgba(232, 201, 106, 0.7); }
+.fan .corner { position: absolute; color: rgba(232, 201, 106, 0.8); font-size: 0.5625rem; }
+.fan .tl { top: 10px; left: 11px; } .fan .tr { top: 10px; right: 11px; }
+.fan .bl { bottom: 10px; left: 11px; } .fan .br { bottom: 10px; right: 11px; }
+.fan .c1 { transform: rotate(-24deg) translateY(10px); z-index: 1; }
+.fan .c2 { transform: rotate(-12deg) translateY(3px); z-index: 2; }
+.fan .c3 { transform: rotate(0deg) translateY(-9px) scale(1.05); z-index: 3;
+  background: linear-gradient(160deg, #3a1f72 0%, #261257 55%, #1a0c40 100%); }
+.fan .c4 { transform: rotate(12deg) translateY(3px); z-index: 2; }
+.fan .c5 { transform: rotate(24deg) translateY(10px); z-index: 1; }
+
+.draw-wrap { text-align: center; margin-top: 14px; }
+.draw-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: min(264px, 100%); min-height: 54px; border-radius: 27px;
+  background: linear-gradient(180deg, #f3df9a 0%, #e0bc55 48%, #c9a44a 100%);
+  color: #2a1a05; font-family: var(--serif);
+  font-size: 1.1875rem; font-weight: 700; letter-spacing: 0.24em; text-indent: 0.24em;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.draw-sub { margin-top: 8px; font-size: 0.6875rem; letter-spacing: 0.18em; color: #a99fc4; }
+
+/* 説明なしタイル（3列） */
+.is-top ~ .line-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+@media (min-width: 560px) {
+  .is-top ~ .line-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.is-top ~ .line-list .line-card {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 76px;
+  padding: 10px 4px;
+  background: var(--surface);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.is-top ~ .line-list a.line-card { padding-right: 4px; }
+.is-top ~ .line-list a.line-card::after { content: none; }
+@media (hover: hover) {
+  .is-top ~ .line-list a.line-card:hover { border-color: var(--accent); background: rgba(212, 175, 55, 0.1); }
+  .is-top ~ .line-list a.line-card:hover .line-name { color: var(--gold-on-sumi); }
+}
+.is-top ~ .line-list .line-icon {
+  width: auto; height: auto; background: none; color: var(--gold-on-sumi);
+}
+.is-top ~ .line-list .line-icon svg { width: 22px; height: 22px; }
+.is-top ~ .line-list .line-name {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  color: #efe6cf;
+  overflow-wrap: anywhere;
+}
+.is-top ~ .line-list .line-card.disabled { background: rgba(255, 255, 255, 0.02); border-style: dashed; }
+.is-top ~ .line-list .line-card.disabled .line-name { color: var(--muted); }
+.is-top ~ .line-list .badge { display: block; margin-top: 2px; font-size: 0.625rem; }
+.is-top ~ .line-list .badge::before { content: none; }
+
+/* 今日のひとことへの横長バー */
+.hitokoto-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 12px; min-height: 50px; padding: 0 18px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.05));
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  text-decoration: none;
+}
+.hitokoto-bar .label { font-family: var(--serif); font-size: 1rem; letter-spacing: 0.2em; color: #f3df9a; }
+.hitokoto-bar .arrow { color: var(--gold-on-sumi); font-size: 1.125rem; }
+
+/* トップ最下部の免責（小さく・折りたたまない） */
+.top-notice { margin: var(--s5) 0 0; font-size: 0.6875rem; line-height: 1.8; }
+.top-notice strong { font-size: 0.6875rem; }
+
+/* タロット結果：金縁カードとして見せる */
+#tarot-result .result-hero {
+  text-align: center;
+  padding: var(--s4) var(--s3);
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(58, 31, 114, 0.55), rgba(21, 10, 51, 0.55));
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.25), 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+#tarot-result .result-label { justify-content: center; }
+#tarot-result .number-emblem { font-size: 3.5rem; }
