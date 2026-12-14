@@ -1596,3 +1596,291 @@ header.site-header.is-top .site-tagline {
 @media (hover: hover) {
   .copy-text-btn:hover { color: var(--accent-ink); }
 }
+
+/* ---------- 結果画面 v4（2026-12-14）：装飾と区切りで文字量を感じさせない ----------
+ * 健の指摘「まだ文字だけだし読みづらいね」と参考サイト分析
+ * （research/00_inbox/2026-12-14_love-zettaisu-reference-analysis.md）への対応。
+ * 参考サイトの結果画面そのものは未到達（入力送信＋会員登録前提）のため、
+ * 入力画面＋長文パートから読み取った型の推論を転用する（素材・文章は借りない）。
+ * P0：セクション種別モチーフ（extras.js の SVG）／結果名の金枠＋四隅装飾の額縁化／
+ *     カード化＋背景濃淡の交互＋広めの余白。
+ * P1：ラッキー提案のタイル化／行間・段落余白／見出しモチーフ＋金線。
+ * P2：控えめな出現アニメーション（reduced-motion で無効）／最下部回遊タイル化。
+ * 線引き：装飾は増やすが色付き文字は増やさない（v3 の金色割合を維持）。
+ * 本文量・折りたたみ・導線位置・免責は v2/v3 のまま。 */
+
+/* 結果の核：金縁カード風の額縁＋星空装飾。文字は増やさず主役を立てる */
+.result-card { border-top: 0; padding-top: 0; }
+.result-hero {
+  position: relative;
+  text-align: center;
+  padding: 34px 24px 28px;
+  margin: 0 0 var(--s4);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 18px;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 14%, #fff8dc 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 90% 72%, #ffeeb8 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 80%, #e8dcff 50%, transparent 51%),
+    radial-gradient(1px 1px at 26% 88%, #fff3c9 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 90%, #fff8dc 50%, transparent 51%),
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(109, 76, 190, 0.35), rgba(109, 76, 190, 0) 70%),
+    linear-gradient(160deg, rgba(58, 31, 114, 0.55), rgba(21, 10, 51, 0.55));
+  box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.18), 0 10px 26px rgba(0, 0, 0, 0.4);
+}
+.hero-corners {
+  position: absolute;
+  inset: 7px;
+  color: var(--accent);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.hero-corners svg { display: block; width: 100%; height: 100%; }
+.result-hero .result-label { justify-content: center; }
+.result-hero .result-label::before { display: none; }
+.result-hero .result-name::after { margin-inline: auto; background: linear-gradient(90deg, rgba(212, 175, 55, 0.15), var(--accent), rgba(212, 175, 55, 0.15)); }
+.result-hero .number-emblem { display: block; }
+.result-hero .emblem { margin-inline: auto; }
+
+/* 性格タイプ診断の8タイプモチーフ（shelf.js の自作SVG）を金縁メダリオンで大きく */
+.type-icon.is-main {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto var(--s2);
+  padding: 18px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.04) 70%);
+  box-shadow: inset 0 0 0 4px rgba(11, 8, 32, 0.35), inset 0 0 0 5px rgba(212, 175, 55, 0.25);
+}
+.sub-card {
+  align-items: center;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.018));
+}
+.type-icon.is-sub {
+  width: 56px;
+  height: 56px;
+  margin-top: 0;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+/* セクションカード化：薄い枠＋背景、濃淡を交互に。余白自体を区切りにする */
+.result-card > .result-block {
+  padding: 20px 20px 16px;
+  margin: 0 0 16px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+}
+.result-card > .result-block.is-alt {
+  background: linear-gradient(160deg, rgba(109, 76, 190, 0.16), rgba(255, 255, 255, 0.015));
+  border-color: rgba(212, 175, 55, 0.16);
+}
+/* ひとことヒントは金の地で一段立てる（左罫線の旧形式は廃止） */
+.result-card > .result-block.hint {
+  border: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  background: linear-gradient(160deg, rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.04));
+}
+/* 折りたたみ内はカードの中にカードを入れない */
+.result-details-body .result-block {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* 見出し：モチーフSVG（金色メダリオン）＋文字（muted のまま）＋消える金線 */
+.result-block h3 { gap: 10px; margin: 0 0 10px; }
+.result-block h3::before { content: none; }
+.result-block h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-strong), rgba(212, 175, 55, 0));
+}
+.sec-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.09);
+  color: var(--accent-ink);
+}
+.sec-icon svg { display: block; width: 100%; height: 100%; }
+
+/* 本文リズム：行間と段落間を広げ、文章は書き換えない */
+.result-block p,
+.result-text { line-height: 1.9; }
+.result-rest { margin-top: 12px; }
+
+/* ラッキー提案：ラベル＋アイコンの小カードを2列に並べる（列挙のタイル化） */
+.lucky-compact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  line-height: 1.65;
+}
+.lucky-line {
+  display: block;
+  padding: 12px 12px 10px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 12px;
+  background: rgba(212, 175, 55, 0.06);
+  font-size: 0.9375rem;
+  color: var(--text-sub);
+  overflow-wrap: anywhere;
+}
+.lucky-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 0 0 6px;
+  color: var(--accent-ink);
+}
+.lucky-icon svg { display: block; width: 100%; height: 100%; }
+.lucky-line .lucky-kind { display: block; margin: 0 0 2px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; }
+
+/* 固定説明の折りたたみもカードの列に揃える */
+.result-details {
+  padding: 0 20px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.result-details-body { padding: 0 0 var(--s3); }
+
+/* 夢占い辞典の各キーワードもカード化（初期表示件数は v2 のまま） */
+#yume-list .line-card {
+  padding: 18px 20px 14px;
+  margin: 0 0 14px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+}
+
+/* 最下部の回遊：星モチーフ付きタイル（文字色は本文色のまま、金色は枠と星だけ） */
+.next-links ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.next-links a {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.018));
+  text-align: center;
+}
+.next-links a::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5l2.2 5.3 5.7.4-4.4 3.7 1.4 5.6L12 15.4l-4.9 3.1 1.4-5.6L4.1 9.2l5.7-.4z'/%3E%3C/svg%3E");
+}
+
+/* 控えめな出現アニメーション（結果が表示された時に一度だけ。reduced-motion で無効） */
+@keyframes result-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.result-hero { animation: result-rise 0.45s ease both; }
+.result-card > .result-block { animation: result-rise 0.45s ease both; }
+.result-card > .result-block:nth-of-type(2) { animation-delay: 0.05s; }
+.result-card > .result-block:nth-of-type(3) { animation-delay: 0.1s; }
+.result-card > .result-block:nth-of-type(4) { animation-delay: 0.15s; }
+.result-card > .result-block:nth-of-type(5) { animation-delay: 0.2s; }
+.result-card > .result-block:nth-of-type(6) { animation-delay: 0.25s; }
+.lucky-line:only-child { grid-column: 1 / -1; }
+
+/* ---------- 結果画面 v4.1（2026-12-14）：Gemini方向レビュー反映 ---------- */
+.hero-motif {
+  display: flex; align-items: center; justify-content: center;
+  width: 84px; height: 84px; margin: 6px auto 14px; padding: 17px;
+  border: 1.5px solid var(--line-strong); border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, rgba(212,175,55,.18), rgba(212,175,55,.04) 72%);
+  box-shadow: inset 0 0 0 4px rgba(11,8,32,.35), inset 0 0 0 5px rgba(212,175,55,.25);
+  color: var(--accent-ink);
+}
+.hero-motif svg { display: block; width: 100%; height: 100%; }
+.hero-motif.is-tall {
+  width: 92px; height: 132px; padding: 26px 20px; border-radius: 12px;
+  background: linear-gradient(165deg, rgba(212,175,55,.14), rgba(109,76,190,.16));
+  box-shadow: inset 0 0 0 5px rgba(11,8,32,.4), inset 0 0 0 6px rgba(212,175,55,.35), 0 10px 24px rgba(0,0,0,.4);
+}
+.result-hero .number-emblem { font-size: 1.375rem; line-height: 1.3; margin: 0 0 2px; }
+.hero-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 2px; }
+.hero-tags:empty { display: none; }
+.hero-tag {
+  padding: 4px 12px; border: 1px solid rgba(212,175,55,.45); border-radius: 999px;
+  background: rgba(212,175,55,.12); color: #f0dfae;
+  font-size: .8125rem; font-weight: 700; letter-spacing: .02em; line-height: 1.6;
+}
+/* 役割3型：主役（金グラデ地・大きめ）／解説（左縦ライン＋キャッチ）／ラッキー（横長リスト） */
+.result-card > .result-block.is-hero {
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(160deg, rgba(212,175,55,.22), rgba(212,175,55,.07) 65%, rgba(109,76,190,.12));
+  box-shadow: inset 0 1px 0 rgba(243,223,154,.35);
+}
+.result-card > .result-block.is-hero p { font-size: 1.0625rem; line-height: 1.9; }
+.result-card > .result-block.is-explain {
+  border-left: 3px solid rgba(212,175,55,.5);
+  background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.028));
+}
+.result-card > .result-block.is-explain.is-alt {
+  background: linear-gradient(160deg, rgba(109,76,190,.2), rgba(255,255,255,.02));
+}
+.result-catch {
+  margin: 0 0 8px; color: var(--text); font-size: .9688rem; font-weight: 700;
+  line-height: 1.55; letter-spacing: .02em;
+}
+.sec-icon { background: rgba(212,175,55,.16); border-color: rgba(212,175,55,.55); }
+/* ラッキー：横長2段リスト（左40px丸アイコン＋右ラベルと提案） */
+.lucky-compact { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.lucky-line { display: flex; align-items: center; gap: 14px; padding: 12px 14px; }
+.lucky-icon {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; margin: 0; padding: 8px;
+  border: 1px solid rgba(212,175,55,.5); border-radius: 50%;
+  background: rgba(212,175,55,.16);
+}
+.lucky-body { min-width: 0; font-size: 1rem; line-height: 1.65; color: var(--text); }
+.lucky-line .lucky-kind { display: block; margin: 0 0 1px; }
+/* 要点強調：金文字ではなく淡クリーム＋マーカー風下線（1カード1か所） */
+.kw {
+  color: #fff6dd; font-weight: 700;
+  background: linear-gradient(transparent 62%, rgba(212,175,55,.34) 62%);
+}
+/* 「もっと読む」は薄紫グレーへ降格 */
+.result-more > summary { color: #a99fc4; }
+.result-more > summary::after { color: #a99fc4; }
+/* CTA：主CTAだけ金塗り、コピーは副ボタンとして同じ行に */
+.btn.is-primary-cta {
+  background: linear-gradient(180deg, #f3df9a, #e0bc55 55%, #c9a44a);
+  border-color: rgba(243,223,154,.8); color: #2a1a05; font-weight: 700;
+}
+.copy-cta { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.copy-icon { display: inline-flex; width: 17px; height: 17px; }
+.copy-icon svg { display: block; width: 100%; height: 100%; }
+.result-copy { margin: -16px 0 var(--s3); text-align: center; }
+.result-copy .copy-status { text-align: center; }
+/* サブタイプは注記（details）の上・ラッキー直後 */
+.sub-card { margin: 0 0 16px; }
+/* 免責は常時表示のまま、文字と余白だけ静かに */
+.result-card ~ .notice { font-size: .75rem; line-height: 1.7; color: #9d92c2; padding: 14px 16px; }
+#tarot-result .number-emblem { font-size: 1.375rem; }
+.result-hero .number-emblem ~ .result-name { font-size: 1.875rem; }
+section .btn-row .btn { min-width: 0; flex: 1 1 150px; max-width: 264px; padding: 12px 18px; }
+.copy-cta { border: 1px solid var(--line-strong); min-height: 52px; }
+section .btn-row .btn { font-size: .9375rem; letter-spacing: .04em; }
